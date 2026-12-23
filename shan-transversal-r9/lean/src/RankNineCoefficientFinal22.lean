@@ -1,0 +1,9 @@
+import RankNineOnly2437Remains
+import FinalActualR37
+import FinalDischargeVocabulary22
+namespace ShanRankNineArithmetic.AcceptanceAudit
+theorem rank_nine_coefficient : ProofLink.Coefficient :=
+  ProofLink.finish coefficient_of_only_2437 ProofLink.actual37
+#print rank_nine_coefficient
+#print axioms rank_nine_coefficient
+end ShanRankNineArithmetic.AcceptanceAudit

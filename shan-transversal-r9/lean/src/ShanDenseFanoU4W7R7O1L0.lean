@@ -1,0 +1,17 @@
+import ShanDenseFanoU4W7
+import ShanDenseFanoU3W9SnapshotSupport
+namespace ShanDenseSearch
+def w7state7_1_0 : CutState := ⟨14,[8449,2308,7,56,73,82,896,3200,12416,5376],[(true,[1540]),(true,[4609,4624]),(true,[9218,9220,9224,9232,9248]),(true,[6145,6146,6152,6160,6176]),(true,[10242,10248,10256,10272]),(false,[145,529,1041,2065,4113]),(false,[161,2081,4129]),(false,[138,266,522,1034,2058,4106,8202]),(false,[162,290,2082,4130,8226]),(false,[140,1036,8204]),(false,[148,532,1044,4116,8212]),(false,[164,1060,8228]),(false,[196,1092,8260]),(false,[224,352,608,1120,2144,4192,8288])],5,9⟩
+set_option maxHeartbeats 0 in
+theorem exact_w7state7_1_0 : (ownerCutU4W7 24 (2560,8704) 1 1)[0]? = some w7state7_1_0 := by decide +kernel
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 30000 in
+theorem empty_w7state7_1_0 : frontier 4 6 w7state7_1_0 = [] := by decide +kernel
+theorem closedW7_7_1_0 : cutAt 4 (ownerCutU4W7 24 (2560,8704) 1 1) 0 = false := by
+  unfold cutAt
+  rw [exact_w7state7_1_0]
+  change cutEval 4 w7state7_1_0 = false
+  rw [← frontier_correct 4 6,empty_w7state7_1_0]
+  rfl
+#print axioms closedW7_7_1_0
+end ShanDenseSearch

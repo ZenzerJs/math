@@ -1,0 +1,31 @@
+import FQPencilPin0Src6
+
+set_option maxRecDepth 16384
+set_option maxHeartbeats 0
+namespace FQPencilPin0
+open ShanRankNineArithmetic.B51Geometry.FourSix.MaskClause OML.MaskRUP
+private def t708 : Array Src := #[.base (.forbidden [(0,48),(2,320),(3,640)]),.base (.forbidden [(0,320),(1,48),(3,640)]),.base (.forbidden [(1,48),(2,320),(3,640)]),.base (.forbidden [(0,288),(1,66),(3,640)]),.base (.forbidden [(0,288),(2,66),(3,640)]),.base (.forbidden [(1,288),(2,66),(3,640)]),.base (.forbidden [(0,48),(1,68),(2,10)]),.base (.forbidden [(0,68),(1,48),(2,10)]),.base (.forbidden [(0,36),(2,192),(3,258)]),.base (.forbidden [(0,192),(1,258),(3,36)]),.base (.forbidden [(0,192),(2,258),(3,36)]),.base (.forbidden [(1,192),(2,258),(3,36)])]
+private theorem ok708 : sourceBatch canon pool i pins db 708 t708=true := by decide +kernel
+theorem src720 {rs} (h : Ctx canon pool i pins rs) : Prefix (valOf pool rs) db 720 := sourceExtend h (src708 h) ok708
+private def t720 : Array Src := #[.base (.forbidden [(0,36),(1,258),(3,640)]),.base (.forbidden [(0,36),(2,258),(3,640)]),.base (.forbidden [(1,36),(2,258),(3,640)]),.base (.forbidden [(0,12),(1,258),(3,640)]),.base (.forbidden [(0,12),(2,258),(3,640)]),.base (.forbidden [(1,258),(2,12),(3,640)]),.base (.forbidden [(0,12),(2,544),(3,18)]),.base (.forbidden [(1,18),(2,544),(3,12)]),.base (.forbidden [(0,385),(1,18),(2,544)]),.base (.forbidden [(0,385),(2,544),(3,18)]),.base (.forbidden [(1,385),(2,544),(3,18)]),.base (.forbidden [(0,12),(1,385),(2,544)])]
+private theorem ok720 : sourceBatch canon pool i pins db 720 t720=true := by decide +kernel
+theorem src732 {rs} (h : Ctx canon pool i pins rs) : Prefix (valOf pool rs) db 732 := sourceExtend h (src720 h) ok720
+private def t732 : Array Src := #[.base (.forbidden [(0,385),(2,544),(3,12)]),.base (.forbidden [(1,385),(2,544),(3,12)]),.base (.forbidden [(0,36),(2,130),(3,320)]),.base (.forbidden [(0,320),(2,130),(3,36)]),.base (.forbidden [(0,48),(2,264),(3,640)]),.base (.forbidden [(0,264),(1,48),(3,640)]),.base (.forbidden [(1,48),(2,264),(3,640)]),.base (.forbidden [(0,80),(1,288),(3,640)]),.base (.forbidden [(0,288),(1,80),(3,640)]),.base (.forbidden [(0,288),(2,80),(3,640)]),.base (.forbidden [(1,288),(2,80),(3,640)]),.base (.forbidden [(0,36),(1,520),(2,18)])]
+private theorem ok732 : sourceBatch canon pool i pins db 732 t732=true := by decide +kernel
+theorem src744 {rs} (h : Ctx canon pool i pins rs) : Prefix (valOf pool rs) db 744 := sourceExtend h (src732 h) ok732
+private def t744 : Array Src := #[.base (.forbidden [(1,520),(2,18),(3,36)]),.base (.forbidden [(0,36),(1,520),(3,18)]),.base (.forbidden [(0,514),(1,48),(2,68)]),.base (.forbidden [(0,514),(1,48),(3,68)]),.base (.forbidden [(0,514),(1,68),(3,48)]),.base (.forbidden [(0,514),(2,68),(3,48)]),.base (.forbidden [(0,48),(1,520),(3,320)]),.base (.forbidden [(0,320),(1,520),(3,48)]),.base (.forbidden [(1,520),(2,320),(3,48)]),.base (.forbidden [(0,514),(1,192),(3,288)]),.base (.forbidden [(0,514),(1,288),(2,192)]),.base (.forbidden [(0,514),(2,192),(3,288)])]
+private theorem ok744 : sourceBatch canon pool i pins db 744 t744=true := by decide +kernel
+theorem src756 {rs} (h : Ctx canon pool i pins rs) : Prefix (valOf pool rs) db 756 := sourceExtend h (src744 h) ok744
+private def t756 : Array Src := #[.base (.forbidden [(0,514),(1,68),(3,40)]),.base (.forbidden [(0,514),(2,68),(3,40)]),.base (.forbidden [(0,48),(2,72),(3,640)]),.base (.forbidden [(0,72),(1,48),(3,640)]),.base (.forbidden [(1,48),(2,72),(3,640)]),.base (.forbidden [(0,25),(1,34),(3,640)]),.base (.forbidden [(1,34),(2,25),(3,640)]),.base (.forbidden [(0,72),(1,288),(3,640)]),.base (.forbidden [(0,288),(2,72),(3,640)]),.base (.forbidden [(1,288),(2,72),(3,640)]),.base (.forbidden [(0,25),(2,192),(3,34)]),.base (.forbidden [(0,192),(2,25),(3,34)])]
+private theorem ok756 : sourceBatch canon pool i pins db 756 t756=true := by decide +kernel
+theorem src768 {rs} (h : Ctx canon pool i pins rs) : Prefix (valOf pool rs) db 768 := sourceExtend h (src756 h) ok756
+private def t768 : Array Src := #[.base (.forbidden [(1,192),(2,25),(3,34)]),.base (.forbidden [(0,25),(1,260),(3,640)]),.base (.forbidden [(0,25),(2,260),(3,640)]),.base (.forbidden [(0,260),(2,25),(3,640)]),.base (.forbidden [(1,260),(2,25),(3,640)]),.base (.forbidden [(0,68),(1,288),(3,640)]),.base (.forbidden [(0,288),(1,68),(3,640)]),.base (.forbidden [(0,288),(2,68),(3,640)]),.base (.forbidden [(1,288),(2,68),(3,640)]),.base (.forbidden [(0,25),(1,68),(3,640)]),.base (.forbidden [(0,25),(2,68),(3,640)]),.base (.forbidden [(0,68),(2,25),(3,640)])]
+private theorem ok768 : sourceBatch canon pool i pins db 768 t768=true := by decide +kernel
+theorem src780 {rs} (h : Ctx canon pool i pins rs) : Prefix (valOf pool rs) db 780 := sourceExtend h (src768 h) ok768
+private def t780 : Array Src := #[.base (.forbidden [(1,68),(2,25),(3,640)]),.base (.forbidden [(0,25),(1,36),(3,640)]),.base (.forbidden [(0,36),(2,25),(3,640)]),.base (.forbidden [(1,36),(2,25),(3,640)]),.base (.forbidden [(0,36),(1,66),(3,640)]),.base (.forbidden [(0,36),(2,66),(3,640)]),.base (.forbidden [(1,36),(2,66),(3,640)]),.base (.forbidden [(0,20),(2,10),(3,640)]),.base (.forbidden [(1,20),(2,10),(3,640)]),.base (.forbidden [(0,25),(1,192),(2,544)]),.base (.forbidden [(0,192),(2,544),(3,25)]),.base (.forbidden [(1,192),(2,544),(3,25)])]
+private theorem ok780 : sourceBatch canon pool i pins db 780 t780=true := by decide +kernel
+theorem src792 {rs} (h : Ctx canon pool i pins rs) : Prefix (valOf pool rs) db 792 := sourceExtend h (src780 h) ok780
+private def t792 : Array Src := #[.base (.forbidden [(0,20),(1,66),(2,544)]),.base (.forbidden [(0,20),(2,544),(3,66)]),.base (.forbidden [(1,20),(2,544),(3,66)]),.base (.forbidden [(1,66),(2,544),(3,20)]),.base (.forbidden [(0,132),(2,320),(3,34)]),.base (.forbidden [(1,132),(2,320),(3,34)]),.base (.forbidden [(0,320),(2,132),(3,34)]),.base (.forbidden [(0,260),(1,66),(3,640)]),.base (.forbidden [(1,66),(2,260),(3,640)]),.base (.forbidden [(0,260),(2,66),(3,640)]),.base (.forbidden [(1,260),(2,66),(3,640)]),.base (.forbidden [(0,25),(1,66),(3,640)])]
+private theorem ok792 : sourceBatch canon pool i pins db 792 t792=true := by decide +kernel
+theorem src804 {rs} (h : Ctx canon pool i pins rs) : Prefix (valOf pool rs) db 804 := sourceExtend h (src792 h) ok792
+end FQPencilPin0

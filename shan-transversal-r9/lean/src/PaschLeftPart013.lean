@@ -1,0 +1,47 @@
+import PaschLeftPart012
+
+namespace ShanDenseSemantics.Pasch25U2W0Audit
+open ShanDenseSearch
+set_option maxHeartbeats 0
+set_option maxRecDepth 15000
+set_option linter.unusedSimpArgs false
+theorem Leftcase117 : maxBlock inLeft LeftS2 [8321,7,56,1792,6400,10752,13312] = 3 := by
+  have h0 : (!false && inLeft 322 && admissible 4 [8321,7,56,1792,6400,10752,13312] 322) = true := by decide +kernel
+  have h1 : (!false && inLeft 578 && admissible 4 [8321,7,56,1792,6400,10752,13312] 578) = false := by decide +kernel
+  have h2 : (!false && inLeft 1090 && admissible 4 [8321,7,56,1792,6400,10752,13312] 1090) = false := by decide +kernel
+  have h3 : (!false && inLeft 2114 && admissible 4 [8321,7,56,1792,6400,10752,13312] 2114) = false := by decide +kernel
+  have h4 : (!false && inLeft 4162 && admissible 4 [8321,7,56,1792,6400,10752,13312] 4162) = false := by decide +kernel
+  have h5 : (!false && inLeft 8258 && admissible 4 [8321,7,56,1792,6400,10752,13312] 8258) = true := by decide +kernel
+  rw [LeftS2, maxBlock]
+  simp only [List.map_cons, List.map_nil, List.foldr_cons, List.foldr_nil, h0, h1, h2, h3, h4, h5, Leftcase114, Leftcase115, Leftcase116, Bool.false_eq_true, reduceCtorEq, ↓reduceIte] <;> decide +kernel
+theorem Leftcase118 : maxBlock inLeft LeftS1 [7,56,1792,6400,10752,13312] = 4 := by
+  have h0 : (!false && inLeft 385 && admissible 4 [7,56,1792,6400,10752,13312] 385) = true := by decide +kernel
+  have h1 : (!false && inLeft 641 && admissible 4 [7,56,1792,6400,10752,13312] 641) = true := by decide +kernel
+  have h2 : (!false && inLeft 1153 && admissible 4 [7,56,1792,6400,10752,13312] 1153) = true := by decide +kernel
+  have h3 : (!false && inLeft 2177 && admissible 4 [7,56,1792,6400,10752,13312] 2177) = true := by decide +kernel
+  have h4 : (!false && inLeft 4225 && admissible 4 [7,56,1792,6400,10752,13312] 4225) = true := by decide +kernel
+  have h5 : (!false && inLeft 8321 && admissible 4 [7,56,1792,6400,10752,13312] 8321) = true := by decide +kernel
+  rw [LeftS1, maxBlock]
+  simp only [List.map_cons, List.map_nil, List.foldr_cons, List.foldr_nil, h0, h1, h2, h3, h4, h5, Leftcase57, Leftcase67, Leftcase77, Leftcase87, Leftcase97, Leftcase107, Leftcase117, Bool.false_eq_true, reduceCtorEq, ↓reduceIte] <;> decide +kernel
+theorem Leftcase119 : maxBlock inLeft LeftS4 [321,7,56,1792,6400,10752,13312] = 2 := by
+  decide +kernel
+theorem Leftcase120 : maxBlock inLeft LeftS4 [386,321,7,56,1792,6400,10752,13312] = 1 := by
+  decide +kernel
+theorem Leftcase121 : maxBlock inLeft LeftS4 [8322,321,7,56,1792,6400,10752,13312] = 2 := by
+  decide +kernel
+theorem Leftcase122 : maxBlock inLeft LeftS3 [321,7,56,1792,6400,10752,13312] = 3 := by
+  have h0 : (!false && inLeft 386 && admissible 4 [321,7,56,1792,6400,10752,13312] 386) = true := by decide +kernel
+  have h1 : (!false && inLeft 642 && admissible 4 [321,7,56,1792,6400,10752,13312] 642) = false := by decide +kernel
+  have h2 : (!false && inLeft 1154 && admissible 4 [321,7,56,1792,6400,10752,13312] 1154) = false := by decide +kernel
+  have h3 : (!false && inLeft 2178 && admissible 4 [321,7,56,1792,6400,10752,13312] 2178) = false := by decide +kernel
+  have h4 : (!false && inLeft 4226 && admissible 4 [321,7,56,1792,6400,10752,13312] 4226) = false := by decide +kernel
+  have h5 : (!false && inLeft 8322 && admissible 4 [321,7,56,1792,6400,10752,13312] 8322) = true := by decide +kernel
+  rw [LeftS3, maxBlock]
+  simp only [List.map_cons, List.map_nil, List.foldr_cons, List.foldr_nil, h0, h1, h2, h3, h4, h5, Leftcase119, Leftcase120, Leftcase121, Bool.false_eq_true, reduceCtorEq, ↓reduceIte] <;> decide +kernel
+theorem Leftcase123 : maxBlock inLeft LeftS3 [578,321,7,56,1792,6400,10752,13312] = 2 := by
+  decide +kernel
+theorem Leftcase124 : maxBlock inLeft LeftS3 [1090,321,7,56,1792,6400,10752,13312] = 2 := by
+  decide +kernel
+theorem Leftcase125 : maxBlock inLeft LeftS3 [2114,321,7,56,1792,6400,10752,13312] = 2 := by
+  decide +kernel
+end ShanDenseSemantics.Pasch25U2W0Audit

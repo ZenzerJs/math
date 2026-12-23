@@ -1,0 +1,8 @@
+import R9SmallSupply22
+import R9SmallConsume22
+namespace ShanRankNineArithmetic.AcceptanceAudit
+theorem coefficient_of_last_two_physical_rows : ProofLink.LastTwo :=
+  ProofLink.concatenate ProofLink.consume ProofLink.supply
+#print coefficient_of_last_two_physical_rows
+#print axioms coefficient_of_last_two_physical_rows
+end ShanRankNineArithmetic.AcceptanceAudit

@@ -1,0 +1,23 @@
+import FourOnePin03G900
+
+set_option maxRecDepth 16000
+set_option maxHeartbeats 0
+open OML.MaskRUP
+namespace ShanRankNineArithmetic.B51Geometry.FourSix.MaskClause.FourOne
+private def FourOnePin03t1080 : Array Tag := #[.forbidden [(0,48),(1,514),(2,129),(3,264)],.forbidden [(0,136),(1,514),(2,48),(3,68)],.forbidden [(0,513),(1,96),(2,136),(3,258)],.forbidden [(0,160),(1,68),(2,258),(3,24)],.forbidden [(0,264),(1,129),(2,516),(3,34)],.forbidden [(0,34),(1,68),(2,24),(3,257)],.forbidden [(0,34),(1,68),(2,24),(3,640)],.forbidden [(0,24),(1,514),(2,160),(3,257)],.forbidden [(0,160),(1,514),(2,24),(3,257)],.forbidden [(0,160),(1,514),(2,257),(3,24)],.forbidden [(0,24),(1,160),(2,257),(3,68)],.forbidden [(0,513),(1,20),(2,66),(3,264)],.forbidden [(0,513),(1,288),(2,136),(3,20)],.forbidden [(0,513),(1,192),(2,264),(3,20)],.forbidden [(0,513),(1,264),(2,192),(3,20)],.forbidden [(0,68),(1,514),(2,160),(3,257)],.forbidden [(0,20),(1,514),(2,40),(3,257)],.forbidden [(0,24),(1,160),(2,257),(3,66)]]
+private theorem FourOnePin03pass1080 : chunk FourOnePin03.db FourOnePin03Pins 1080 FourOnePin03t1080 = true := by decide +kernel
+theorem FourOnePin03Prefix1098 {rs : List (List Nat)} (h : AnchorSpec canon rs) (hs : ∀ p∈FourOnePin03Pins,chosen rs p) : Prefix (actual rs) FourOnePin03.db 1098 :=
+  appendChunk h hs (FourOnePin03Prefix1080 h hs) FourOnePin03pass1080
+private def FourOnePin03t1098 : Array Tag := #[.forbidden [(0,513),(1,136),(2,34),(3,272)],.forbidden [(0,513),(1,136),(2,272),(3,34)],.forbidden [(0,48),(1,136),(2,516),(3,257)],.forbidden [(0,264),(1,514),(2,129),(3,20)],.forbidden [(0,513),(1,260),(2,130),(3,24)],.forbidden [(0,288),(1,129),(2,516),(3,66)],.forbidden [(0,130),(1,40),(2,516),(3,257)],.forbidden [(0,130),(1,257),(2,516),(3,40)],.forbidden [(0,513),(1,288),(2,136),(3,66)],.forbidden [(0,96),(1,24),(2,516),(3,258)],.forbidden [(0,258),(1,96),(2,516),(3,24)],.forbidden [(0,40),(1,144),(2,516),(3,257)],.forbidden [(0,144),(1,40),(2,516),(3,257)],.forbidden [(0,144),(1,257),(2,516),(3,40)],.forbidden [(0,288),(1,132),(2,24),(3,66)],.forbidden [(0,288),(1,132),(2,66),(3,24)],.forbidden [(0,136),(1,514),(2,257),(3,68)],.forbidden [(0,66),(1,37),(2,144)]]
+private theorem FourOnePin03pass1098 : chunk FourOnePin03.db FourOnePin03Pins 1098 FourOnePin03t1098 = true := by decide +kernel
+theorem FourOnePin03Prefix1116 {rs : List (List Nat)} (h : AnchorSpec canon rs) (hs : ∀ p∈FourOnePin03Pins,chosen rs p) : Prefix (actual rs) FourOnePin03.db 1116 :=
+  appendChunk h hs (FourOnePin03Prefix1098 h hs) FourOnePin03pass1098
+private def FourOnePin03t1116 : Array Tag := #[.forbidden [(0,66),(1,37),(3,640)],.forbidden [(1,37),(2,66),(3,640)],.forbidden [(0,513),(1,68),(2,258),(3,24)],.forbidden [(0,513),(1,192),(2,40),(3,258)],.forbidden [(0,513),(1,132),(2,40),(3,258)],.forbidden [(0,66),(1,136),(2,516),(3,257)],.forbidden [(0,136),(1,257),(2,516),(3,66)],.forbidden [(0,513),(1,132),(2,24),(3,288)],.forbidden [(0,132),(1,514),(2,40),(3,257)],.forbidden [(0,48),(1,514),(3,73)],.forbidden [(1,514),(2,48),(3,73)],.forbidden [(1,514),(2,73),(3,48)],.forbidden [(0,144),(1,514),(2,73)],.forbidden [(0,144),(1,514),(3,73)],.forbidden [(1,514),(2,144),(3,73)],.forbidden [(0,130),(1,24),(2,516),(3,96)],.forbidden [(0,132),(1,514),(2,24),(3,257)],.forbidden [(0,132),(1,514),(2,257),(3,24)]]
+private theorem FourOnePin03pass1116 : chunk FourOnePin03.db FourOnePin03Pins 1116 FourOnePin03t1116 = true := by decide +kernel
+theorem FourOnePin03Prefix1134 {rs : List (List Nat)} (h : AnchorSpec canon rs) (hs : ∀ p∈FourOnePin03Pins,chosen rs p) : Prefix (actual rs) FourOnePin03.db 1134 :=
+  appendChunk h hs (FourOnePin03Prefix1116 h hs) FourOnePin03pass1116
+private def FourOnePin03t1134 : Array Tag := #[.forbidden [(0,513),(1,24),(2,192),(3,260)],.forbidden [(0,513),(1,192),(2,24),(3,260)],.forbidden [(0,130),(1,24),(2,516),(3,257)],.forbidden [(0,513),(1,132),(2,24),(3,34)],.forbidden [(0,513),(1,24),(2,34),(3,320)],.forbidden [(0,513),(1,320),(2,34),(3,24)],.forbidden [(0,513),(1,136),(2,48),(3,66)],.forbidden [(0,264),(1,514),(2,129),(3,68)],.forbidden [(0,264),(1,129),(2,516),(3,66)],.forbidden [(0,66),(1,160),(2,516),(3,257)],.forbidden [(0,513),(1,48),(2,66),(3,264)],.forbidden [(0,513),(1,264),(2,48),(3,66)],.given (0,513),.given (1,514),.given (2,516),.given (3,640)]
+private theorem FourOnePin03pass1134 : chunk FourOnePin03.db FourOnePin03Pins 1134 FourOnePin03t1134 = true := by decide +kernel
+theorem FourOnePin03Prefix1150 {rs : List (List Nat)} (h : AnchorSpec canon rs) (hs : ∀ p∈FourOnePin03Pins,chosen rs p) : Prefix (actual rs) FourOnePin03.db 1150 :=
+  appendChunk h hs (FourOnePin03Prefix1134 h hs) FourOnePin03pass1134
+end ShanRankNineArithmetic.B51Geometry.FourSix.MaskClause.FourOne

@@ -1,0 +1,7 @@
+def ShanRankNineArithmetic.ProofLink.Coefficient : Prop :=
+∀ (H : Hypergraph) (t : Nat), H.Valid → H.Tau t → 10 * t ≤ H.n + H.m
+fun H t v h =>
+  AcceptanceAudit.rank_nine_coefficient H t v h : ∀ (H : Hypergraph) (t : Nat), H.Valid → H.Tau t → 10 * t ≤ H.n + H.m
+'ShanRankNineArithmetic.AcceptanceAudit.rank_nine_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.pdf binary
+lean/CaroYusterExact.lean -text
+lean/replay.sh -text

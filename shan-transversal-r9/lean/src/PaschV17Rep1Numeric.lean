@@ -1,0 +1,15 @@
+import PaschV17Rep1Pat0123
+import PaschV17Rep1Pat0124
+import PaschV17Rep1Pat0125
+import PaschV17Rep1Pat0134
+import PaschV17Rep1Pat0135
+import PaschV17Rep1Pat0145
+import PaschV17Rep1Pat0234
+import PaschV17Rep1Pat0235
+import PaschV17Rep1Pat0245
+import PaschV17Rep1Pat0345
+import PaschV17Rep1Pat1234
+import PaschV17Rep1Pat1235
+import PaschV17Rep1Pat1245
+import PaschV17Rep1Pat1345
+import PaschV17Rep1Pat2345

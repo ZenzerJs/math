@@ -1,0 +1,11 @@
+import F2426Q16T
+
+namespace ShanDenseSearch.Fano2426Numeric.Q16
+open ShanDenseSemantics Fano13 Fano12
+open Fano2424.DAG Fano2424.Fast
+set_option maxRecDepth 16000
+set_option maxHeartbeats 0
+private def dat483 : Nat := 0xe4780e4740c0ac09b0c07934055d402e501000000000000000000000000000021206001a002e4c0e4700db280db240db200d58c0cb38300e46c0e2d4027c00c5c80c5c4027bc0df4970018940e468020c80c2ec0c2e8020880e3d5900e4640e41c0c11802040020600c1100e405f00005c0e46000e9003cc403cc000cac0e429100be2c006c4021a40141c021a00219c0e45d5
+theorem pass483 : Fano2424.Fast.batch 16 E m 14616 8 dat483 = true := by decide +kernel
+
+end ShanDenseSearch.Fano2426Numeric.Q16

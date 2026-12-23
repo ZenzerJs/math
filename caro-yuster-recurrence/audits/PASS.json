@@ -1,0 +1,41 @@
+{
+  "axioms": {
+    "CaroYuster.bounded_error": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CaroYuster.exact_slope": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CaroYuster.periodicity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CaroYuster.periodicity_with_slope": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "compiler": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+  "elapsed_seconds": 4.872,
+  "flags": [
+    "--trust=0",
+    "-DwarningAsError=true",
+    "-j1",
+    "-M2200"
+  ],
+  "logs": {
+    "CaroYusterExact.txt": "21322e5ce865a4d42cbe7982b4d441bbae8d000a9bbc0c60a4e6ce6542242e45",
+    "Check.txt": "3c841c3a19c3655ed4fdfe413e14577c7e719634c255e17213a10f49dd4bd57e"
+  },
+  "sources": {
+    "CaroYusterExact.lean": "0cc7121d125dbf655e6ef56cae1c1e5e4f89435873ac4c29e6efdbd81d911ed7",
+    "Check.lean": "2db46d7dbee47d4248d28d872a08f981560350f498729fc7fda857d3ec2d8382"
+  },
+  "state": "PASS"
+}

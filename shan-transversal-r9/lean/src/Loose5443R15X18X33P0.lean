@@ -1,0 +1,419 @@
+import Loose5443Fused
+ set_option autoImplicit false
+ set_option maxRecDepth 100000
+ set_option maxHeartbeats 20000000
+ namespace ShanRankNineArithmetic.B51Geometry.LooseTransport20.R15X18X33P0
+ open ShanRankNineArithmetic.B51Geometry.LooseTransport20
+ def fullL : List (List Nat) := [[33,18,12,192,768],[33,18,12,320,640],[33,18,12,576,384],[33,18,68,136,768],[33,18,68,264,640],[33,18,68,520,384],[33,18,132,72,768],[33,18,132,264,576],[33,18,132,520,320],[33,18,260,72,640],[33,18,260,136,576],[33,18,260,520,192],[33,18,516,72,384],[33,18,516,136,320],[33,18,516,264,192],[33,66,12,144,768],[33,66,12,272,640],[33,66,12,528,384],[33,66,20,136,768],[33,66,20,264,640],[33,66,20,520,384],[33,66,132,264,528],[33,66,132,520,272],[33,66,260,136,528],[33,66,260,520,144],[33,66,516,136,272],[33,66,516,264,144],[33,130,12,80,768],[33,130,12,272,576],[33,130,12,528,320],[33,130,20,72,768],[33,130,20,264,576],[33,130,20,520,320],[33,130,68,264,528],[33,130,68,520,272],[33,130,260,72,528],[33,130,260,520,80],[33,130,516,72,272],[33,130,516,264,80],[33,258,12,80,640],[33,258,12,144,576],[33,258,12,528,192],[33,258,20,72,640],[33,258,20,136,576],[33,258,20,520,192],[33,258,68,136,528],[33,258,68,520,144],[33,258,132,72,528],[33,258,132,520,80],[33,258,516,72,144],[33,258,516,136,80],[33,514,12,80,384],[33,514,12,144,320],[33,514,12,272,192],[33,514,20,72,384],[33,514,20,136,320],[33,514,20,264,192],[33,514,68,136,272],[33,514,68,264,144],[33,514,132,72,272],[33,514,132,264,80],[33,514,260,72,144],[33,514,260,136,80],[65,18,12,160,768],[65,18,12,288,640],[65,18,12,544,384],[65,18,36,136,768],[65,18,36,264,640],[65,18,36,520,384],[65,18,132,264,544],[65,18,132,520,288],[65,18,260,136,544],[65,18,260,520,160],[65,18,516,136,288],[65,18,516,264,160],[65,130,12,48,768],[65,130,12,272,544],[65,130,12,528,288],[65,130,20,264,544],[65,130,20,520,288],[65,130,36,264,528],[65,130,36,520,272],[65,130,260,520,48],[65,130,516,264,48],[65,258,12,48,640],[65,258,12,144,544],[65,258,12,528,160],[65,258,20,136,544],[65,258,20,520,160],[65,258,36,136,528],[65,258,36,520,144],[65,258,132,520,48],[65,258,516,136,48],[65,514,12,48,384],[65,514,12,144,288],[65,514,12,272,160],[65,514,20,136,288],[65,514,20,264,160],[65,514,36,136,272],[65,514,36,264,144],[65,514,132,264,48],[65,514,260,136,48],[129,18,12,96,768],[129,18,12,288,576],[129,18,12,544,320],[129,18,36,72,768],[129,18,36,264,576],[129,18,36,520,320],[129,18,68,264,544],[129,18,68,520,288],[129,18,260,72,544],[129,18,260,520,96],[129,18,516,72,288],[129,18,516,264,96],[129,66,12,48,768],[129,66,12,272,544],[129,66,12,528,288],[129,66,20,264,544],[129,66,20,520,288],[129,66,36,264,528],[129,66,36,520,272],[129,66,260,520,48],[129,66,516,264,48],[129,258,12,48,576],[129,258,12,80,544],[129,258,12,528,96],[129,258,20,72,544],[129,258,20,520,96],[129,258,36,72,528],[129,258,36,520,80],[129,258,68,520,48],[129,258,516,72,48],[129,514,12,48,320],[129,514,12,80,288],[129,514,12,272,96],[129,514,20,72,288],[129,514,20,264,96],[129,514,36,72,272],[129,514,36,264,80],[129,514,68,264,48],[129,514,260,72,48],[257,18,12,96,640],[257,18,12,160,576],[257,18,12,544,192],[257,18,36,72,640],[257,18,36,136,576],[257,18,36,520,192],[257,18,68,136,544],[257,18,68,520,160],[257,18,132,72,544],[257,18,132,520,96],[257,18,516,72,160],[257,18,516,136,96],[257,66,12,48,640],[257,66,12,144,544],[257,66,12,528,160],[257,66,20,136,544],[257,66,20,520,160],[257,66,36,136,528],[257,66,36,520,144],[257,66,132,520,48],[257,66,516,136,48],[257,130,12,48,576],[257,130,12,80,544],[257,130,12,528,96],[257,130,20,72,544],[257,130,20,520,96],[257,130,36,72,528],[257,130,36,520,80],[257,130,68,520,48],[257,130,516,72,48],[257,514,12,48,192],[257,514,12,80,160],[257,514,12,144,96],[257,514,20,72,160],[257,514,20,136,96],[257,514,36,72,144],[257,514,36,136,80],[257,514,68,136,48],[257,514,132,72,48],[513,18,12,96,384],[513,18,12,160,320],[513,18,12,288,192],[513,18,36,72,384],[513,18,36,136,320],[513,18,36,264,192],[513,18,68,136,288],[513,18,68,264,160],[513,18,132,72,288],[513,18,132,264,96],[513,18,260,72,160],[513,18,260,136,96],[513,66,12,48,384],[513,66,12,144,288],[513,66,12,272,160],[513,66,20,136,288],[513,66,20,264,160],[513,66,36,136,272],[513,66,36,264,144],[513,66,132,264,48],[513,66,260,136,48],[513,130,12,48,320],[513,130,12,80,288],[513,130,12,272,96],[513,130,20,72,288],[513,130,20,264,96],[513,130,36,72,272],[513,130,36,264,80],[513,130,68,264,48],[513,130,260,72,48],[513,258,12,48,192],[513,258,12,80,160],[513,258,12,144,96],[513,258,20,72,160],[513,258,20,136,96],[513,258,36,72,144],[513,258,36,136,80],[513,258,68,136,48],[513,258,132,72,48]]
+theorem fullL_eq : okMatch 5 (List.range 10)=fullL := by decide +kernel
+def nearL : List (List Nat) := [[18,12,192,768],[18,12,320,640],[18,12,576,384],[18,68,136,768],[18,68,264,640],[18,68,520,384],[18,132,72,768],[18,132,264,576],[18,132,520,320],[18,260,72,640],[18,260,136,576],[18,260,520,192],[18,516,72,384],[18,516,136,320],[18,516,264,192],[66,12,144,768],[66,12,272,640],[66,12,528,384],[66,20,136,768],[66,20,264,640],[66,20,520,384],[66,132,264,528],[66,132,520,272],[66,260,136,528],[66,260,520,144],[66,516,136,272],[66,516,264,144],[130,12,80,768],[130,12,272,576],[130,12,528,320],[130,20,72,768],[130,20,264,576],[130,20,520,320],[130,68,264,528],[130,68,520,272],[130,260,72,528],[130,260,520,80],[130,516,72,272],[130,516,264,80],[258,12,80,640],[258,12,144,576],[258,12,528,192],[258,20,72,640],[258,20,136,576],[258,20,520,192],[258,68,136,528],[258,68,520,144],[258,132,72,528],[258,132,520,80],[258,516,72,144],[258,516,136,80],[514,12,80,384],[514,12,144,320],[514,12,272,192],[514,20,72,384],[514,20,136,320],[514,20,264,192],[514,68,136,272],[514,68,264,144],[514,132,72,272],[514,132,264,80],[514,260,72,144],[514,260,136,80]]
+theorem nearL_eq : okMatch 4 (domain 33)=nearL := by decide +kernel
+def sc : List Nat := [48,192,768]
+def ns : List (List Nat) := [[33,12,320,640],[33,12,576,384],[33,68,264,640],[33,68,520,384],[33,132,264,576],[33,132,520,320],[33,260,72,640],[33,260,136,576],[33,516,72,384],[33,516,136,320],[65,12,288,640],[65,12,544,384],[65,36,264,640],[65,36,520,384],[65,132,264,544],[65,132,520,288],[65,260,136,544],[65,260,520,160],[65,516,136,288],[65,516,264,160],[129,12,288,576],[129,12,544,320],[129,36,264,576],[129,36,520,320],[129,68,264,544],[129,68,520,288],[129,260,72,544],[129,260,520,96],[129,516,72,288],[129,516,264,96],[257,12,96,640],[257,12,160,576],[257,36,72,640],[257,36,136,576],[257,68,136,544],[257,68,520,160],[257,132,72,544],[257,132,520,96],[257,516,72,160],[257,516,136,96],[513,12,96,384],[513,12,160,320],[513,36,72,384],[513,36,136,320],[513,68,136,288],[513,68,264,160],[513,132,72,288],[513,132,264,96],[513,260,72,160],[513,260,136,96]]
+theorem ns_eq : ((okMatch 4 (domain 18)).filter (looseApart sc)) = ns := by decide +kernel
+def sf : List (List Nat) := [[33,18,12,320,640],[33,18,12,576,384],[33,18,68,264,640],[33,18,68,520,384],[33,18,132,264,576],[33,18,132,520,320],[33,18,260,72,640],[33,18,260,136,576],[33,18,516,72,384],[33,18,516,136,320],[33,66,12,272,640],[33,66,12,528,384],[33,66,20,264,640],[33,66,20,520,384],[33,66,132,264,528],[33,66,132,520,272],[33,66,260,136,528],[33,66,260,520,144],[33,66,516,136,272],[33,66,516,264,144],[33,130,12,272,576],[33,130,12,528,320],[33,130,20,264,576],[33,130,20,520,320],[33,130,68,264,528],[33,130,68,520,272],[33,130,260,72,528],[33,130,260,520,80],[33,130,516,72,272],[33,130,516,264,80],[33,258,12,80,640],[33,258,12,144,576],[33,258,20,72,640],[33,258,20,136,576],[33,258,68,136,528],[33,258,68,520,144],[33,258,132,72,528],[33,258,132,520,80],[33,258,516,72,144],[33,258,516,136,80],[33,514,12,80,384],[33,514,12,144,320],[33,514,20,72,384],[33,514,20,136,320],[33,514,68,136,272],[33,514,68,264,144],[33,514,132,72,272],[33,514,132,264,80],[33,514,260,72,144],[33,514,260,136,80],[65,18,12,288,640],[65,18,12,544,384],[65,18,36,264,640],[65,18,36,520,384],[65,18,132,264,544],[65,18,132,520,288],[65,18,260,136,544],[65,18,260,520,160],[65,18,516,136,288],[65,18,516,264,160],[65,130,12,272,544],[65,130,12,528,288],[65,130,20,264,544],[65,130,20,520,288],[65,130,36,264,528],[65,130,36,520,272],[65,258,12,144,544],[65,258,12,528,160],[65,258,20,136,544],[65,258,20,520,160],[65,258,36,136,528],[65,258,36,520,144],[65,514,12,144,288],[65,514,12,272,160],[65,514,20,136,288],[65,514,20,264,160],[65,514,36,136,272],[65,514,36,264,144],[129,18,12,288,576],[129,18,12,544,320],[129,18,36,264,576],[129,18,36,520,320],[129,18,68,264,544],[129,18,68,520,288],[129,18,260,72,544],[129,18,260,520,96],[129,18,516,72,288],[129,18,516,264,96],[129,66,12,272,544],[129,66,12,528,288],[129,66,20,264,544],[129,66,20,520,288],[129,66,36,264,528],[129,66,36,520,272],[129,258,12,80,544],[129,258,12,528,96],[129,258,20,72,544],[129,258,20,520,96],[129,258,36,72,528],[129,258,36,520,80],[129,514,12,80,288],[129,514,12,272,96],[129,514,20,72,288],[129,514,20,264,96],[129,514,36,72,272],[129,514,36,264,80],[257,18,12,96,640],[257,18,12,160,576],[257,18,36,72,640],[257,18,36,136,576],[257,18,68,136,544],[257,18,68,520,160],[257,18,132,72,544],[257,18,132,520,96],[257,18,516,72,160],[257,18,516,136,96],[257,66,12,144,544],[257,66,12,528,160],[257,66,20,136,544],[257,66,20,520,160],[257,66,36,136,528],[257,66,36,520,144],[257,130,12,80,544],[257,130,12,528,96],[257,130,20,72,544],[257,130,20,520,96],[257,130,36,72,528],[257,130,36,520,80],[257,514,12,80,160],[257,514,12,144,96],[257,514,20,72,160],[257,514,20,136,96],[257,514,36,72,144],[257,514,36,136,80],[513,18,12,96,384],[513,18,12,160,320],[513,18,36,72,384],[513,18,36,136,320],[513,18,68,136,288],[513,18,68,264,160],[513,18,132,72,288],[513,18,132,264,96],[513,18,260,72,160],[513,18,260,136,96],[513,66,12,144,288],[513,66,12,272,160],[513,66,20,136,288],[513,66,20,264,160],[513,66,36,136,272],[513,66,36,264,144],[513,130,12,80,288],[513,130,12,272,96],[513,130,20,72,288],[513,130,20,264,96],[513,130,36,72,272],[513,130,36,264,80],[513,258,12,80,160],[513,258,12,144,96],[513,258,20,72,160],[513,258,20,136,96],[513,258,36,72,144],[513,258,36,136,80]]
+def sm : List (List Nat) := [[18,12,320,640],[18,12,576,384],[18,68,264,640],[18,68,520,384],[18,132,264,576],[18,132,520,320],[18,260,72,640],[18,260,136,576],[18,516,72,384],[18,516,136,320],[66,12,272,640],[66,12,528,384],[66,20,264,640],[66,20,520,384],[66,132,264,528],[66,132,520,272],[66,260,136,528],[66,260,520,144],[66,516,136,272],[66,516,264,144],[130,12,272,576],[130,12,528,320],[130,20,264,576],[130,20,520,320],[130,68,264,528],[130,68,520,272],[130,260,72,528],[130,260,520,80],[130,516,72,272],[130,516,264,80],[258,12,80,640],[258,12,144,576],[258,20,72,640],[258,20,136,576],[258,68,136,528],[258,68,520,144],[258,132,72,528],[258,132,520,80],[258,516,72,144],[258,516,136,80],[514,12,80,384],[514,12,144,320],[514,20,72,384],[514,20,136,320],[514,68,136,272],[514,68,264,144],[514,132,72,272],[514,132,264,80],[514,260,72,144],[514,260,136,80]]
+theorem sf_eq : fullL.filter (looseApart sc)=sf := by decide +kernel
+theorem sm_eq : nearL.filter (looseApart sc)=sm := by decide +kernel
+theorem fuse {X : List (List Nat)} {N : List Nat} :
+  X.filter (fun A => looseApart sc A && looseApart N A && !looseRainbowThree sc N A) =
+  (X.filter (looseApart sc)).filter (fun A => looseApart N A && !looseRainbowThree sc N A) := by
+  rw [List.filter_filter]
+  apply List.filter_congr
+  intro A _
+  cases looseApart sc A <;> cases looseApart N A <;> cases looseRainbowThree sc N A <;> rfl
+ def n0 : List Nat := [33,12,320,640]
+theorem ok0 : checkSN 33 sc n0=true := by
+  unfold checkSN; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+def n1 : List Nat := [33,12,576,384]
+theorem ok1 : checkSN 33 sc n1=true := by
+  unfold checkSN; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+def n2 : List Nat := [33,68,264,640]
+def a2 : List (List Nat) := [[65,18,36,520,384],[65,18,132,520,288],[65,18,516,136,288],[65,514,20,136,288],[65,514,36,136,272],[257,18,132,520,96],[257,18,516,136,96],[257,514,20,136,96],[257,514,36,136,80],[513,18,12,96,384],[513,18,260,136,96],[513,66,20,136,288],[513,66,36,136,272],[513,258,20,136,96],[513,258,36,136,80]]
+def m2 : List (List Nat) := [[66,20,520,384],[66,132,520,272],[66,516,136,272],[258,132,520,80],[258,516,136,80],[514,12,80,384],[514,260,136,80]]
+theorem a2_eq : shortlistA sc n2 = a2 := by
+  unfold shortlistA; rw [fullL_eq,fuse,sf_eq]; decide +kernel
+theorem m2_eq : shortlistM 33 sc n2 = m2 := by
+  unfold shortlistM; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+theorem ok2 : checkSN 33 sc n2=true := by
+  apply checkSN_of_fast; unfold fastSN; rw [a2_eq,m2_eq]; decide +kernel
+def n3 : List Nat := [33,68,520,384]
+def a3 : List (List Nat) := [[65,18,36,264,640],[65,18,132,264,544],[65,18,260,136,544],[65,258,20,136,544],[65,258,36,136,528],[257,18,12,96,640],[257,18,516,136,96],[257,66,20,136,544],[257,66,36,136,528],[257,514,20,136,96],[257,514,36,136,80],[513,18,132,264,96],[513,18,260,136,96],[513,258,20,136,96],[513,258,36,136,80]]
+def m3 : List (List Nat) := [[66,20,264,640],[66,132,264,528],[66,260,136,528],[258,12,80,640],[258,516,136,80],[514,132,264,80],[514,260,136,80]]
+theorem a3_eq : shortlistA sc n3 = a3 := by
+  unfold shortlistA; rw [fullL_eq,fuse,sf_eq]; decide +kernel
+theorem m3_eq : shortlistM 33 sc n3 = m3 := by
+  unfold shortlistM; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+theorem ok3 : checkSN 33 sc n3=true := by
+  apply checkSN_of_fast; unfold fastSN; rw [a3_eq,m3_eq]; decide +kernel
+def n4 : List Nat := [33,132,264,576]
+def a4 : List (List Nat) := [[129,18,36,520,320],[129,18,68,520,288],[129,18,516,72,288],[129,514,20,72,288],[129,514,36,72,272],[257,18,68,520,160],[257,18,516,72,160],[257,514,20,72,160],[257,514,36,72,144],[513,18,12,160,320],[513,18,260,72,160],[513,130,20,72,288],[513,130,36,72,272],[513,258,20,72,160],[513,258,36,72,144]]
+def m4 : List (List Nat) := [[130,20,520,320],[130,68,520,272],[130,516,72,272],[258,68,520,144],[258,516,72,144],[514,12,144,320],[514,260,72,144]]
+theorem a4_eq : shortlistA sc n4 = a4 := by
+  unfold shortlistA; rw [fullL_eq,fuse,sf_eq]; decide +kernel
+theorem m4_eq : shortlistM 33 sc n4 = m4 := by
+  unfold shortlistM; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+theorem ok4 : checkSN 33 sc n4=true := by
+  apply checkSN_of_fast; unfold fastSN; rw [a4_eq,m4_eq]; decide +kernel
+def n5 : List Nat := [33,132,520,320]
+def a5 : List (List Nat) := [[129,18,36,264,576],[129,18,68,264,544],[129,18,260,72,544],[129,258,20,72,544],[129,258,36,72,528],[257,18,12,160,576],[257,18,516,72,160],[257,130,20,72,544],[257,130,36,72,528],[257,514,20,72,160],[257,514,36,72,144],[513,18,68,264,160],[513,18,260,72,160],[513,258,20,72,160],[513,258,36,72,144]]
+def m5 : List (List Nat) := [[130,20,264,576],[130,68,264,528],[130,260,72,528],[258,12,144,576],[258,516,72,144],[514,68,264,144],[514,260,72,144]]
+theorem a5_eq : shortlistA sc n5 = a5 := by
+  unfold shortlistA; rw [fullL_eq,fuse,sf_eq]; decide +kernel
+theorem m5_eq : shortlistM 33 sc n5 = m5 := by
+  unfold shortlistM; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+theorem ok5 : checkSN 33 sc n5=true := by
+  apply checkSN_of_fast; unfold fastSN; rw [a5_eq,m5_eq]; decide +kernel
+def n6 : List Nat := [33,260,72,640]
+def a6 : List (List Nat) := [[65,18,132,520,288],[65,18,516,136,288],[65,130,20,520,288],[65,130,36,520,272],[129,18,12,288,576],[129,18,68,520,288],[129,66,20,520,288],[129,66,36,520,272],[129,258,20,520,96],[129,258,36,520,80],[257,18,36,136,576],[257,18,132,520,96],[257,18,516,136,96],[257,130,20,520,96],[257,130,36,520,80]]
+def m6 : List (List Nat) := [[66,132,520,272],[66,516,136,272],[130,12,272,576],[130,68,520,272],[258,20,136,576],[258,132,520,80],[258,516,136,80]]
+theorem a6_eq : shortlistA sc n6 = a6 := by
+  unfold shortlistA; rw [fullL_eq,fuse,sf_eq]; decide +kernel
+theorem m6_eq : shortlistM 33 sc n6 = m6 := by
+  unfold shortlistM; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+theorem ok6 : checkSN 33 sc n6=true := by
+  apply checkSN_of_fast; unfold fastSN; rw [a6_eq,m6_eq]; decide +kernel
+def n7 : List Nat := [33,260,136,576]
+def a7 : List (List Nat) := [[65,18,12,288,640],[65,18,132,520,288],[65,130,20,520,288],[65,130,36,520,272],[65,258,20,520,160],[65,258,36,520,144],[129,18,68,520,288],[129,18,516,72,288],[129,66,20,520,288],[129,66,36,520,272],[257,18,36,72,640],[257,18,68,520,160],[257,18,516,72,160],[257,66,20,520,160],[257,66,36,520,144]]
+def m7 : List (List Nat) := [[66,12,272,640],[66,132,520,272],[130,68,520,272],[130,516,72,272],[258,20,72,640],[258,68,520,144],[258,516,72,144]]
+theorem a7_eq : shortlistA sc n7 = a7 := by
+  unfold shortlistA; rw [fullL_eq,fuse,sf_eq]; decide +kernel
+theorem m7_eq : shortlistM 33 sc n7 = m7 := by
+  unfold shortlistM; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+theorem ok7 : checkSN 33 sc n7=true := by
+  apply checkSN_of_fast; unfold fastSN; rw [a7_eq,m7_eq]; decide +kernel
+def n8 : List Nat := [33,516,72,384]
+def a8 : List (List Nat) := [[65,18,132,264,544],[65,18,260,136,544],[65,130,20,264,544],[65,130,36,264,528],[129,18,12,544,320],[129,18,68,264,544],[129,66,20,264,544],[129,66,36,264,528],[129,514,20,264,96],[129,514,36,264,80],[513,18,36,136,320],[513,18,132,264,96],[513,18,260,136,96],[513,130,20,264,96],[513,130,36,264,80]]
+def m8 : List (List Nat) := [[66,132,264,528],[66,260,136,528],[130,12,528,320],[130,68,264,528],[514,20,136,320],[514,132,264,80],[514,260,136,80]]
+theorem a8_eq : shortlistA sc n8 = a8 := by
+  unfold shortlistA; rw [fullL_eq,fuse,sf_eq]; decide +kernel
+theorem m8_eq : shortlistM 33 sc n8 = m8 := by
+  unfold shortlistM; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+theorem ok8 : checkSN 33 sc n8=true := by
+  apply checkSN_of_fast; unfold fastSN; rw [a8_eq,m8_eq]; decide +kernel
+def n9 : List Nat := [33,516,136,320]
+def a9 : List (List Nat) := [[65,18,12,544,384],[65,18,132,264,544],[65,130,20,264,544],[65,130,36,264,528],[65,514,20,264,160],[65,514,36,264,144],[129,18,68,264,544],[129,18,260,72,544],[129,66,20,264,544],[129,66,36,264,528],[513,18,36,72,384],[513,18,68,264,160],[513,18,260,72,160],[513,66,20,264,160],[513,66,36,264,144]]
+def m9 : List (List Nat) := [[66,12,528,384],[66,132,264,528],[130,68,264,528],[130,260,72,528],[514,20,72,384],[514,68,264,144],[514,260,72,144]]
+theorem a9_eq : shortlistA sc n9 = a9 := by
+  unfold shortlistA; rw [fullL_eq,fuse,sf_eq]; decide +kernel
+theorem m9_eq : shortlistM 33 sc n9 = m9 := by
+  unfold shortlistM; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+theorem ok9 : checkSN 33 sc n9=true := by
+  apply checkSN_of_fast; unfold fastSN; rw [a9_eq,m9_eq]; decide +kernel
+def n10 : List Nat := [65,12,288,640]
+def a10 : List (List Nat) := [[33,18,260,136,576],[257,18,36,136,576],[257,18,68,136,544],[513,18,260,136,96],[513,66,36,136,272],[513,258,36,136,80]]
+def m10 : List (List Nat) := [[18,260,136,576]]
+theorem a10_eq : shortlistA sc n10 = a10 := by
+  unfold shortlistA; rw [fullL_eq,fuse,sf_eq]; decide +kernel
+theorem m10_eq : shortlistM 33 sc n10 = m10 := by
+  unfold shortlistM; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+theorem ok10 : checkSN 33 sc n10=true := by
+  apply checkSN_of_fast; unfold fastSN; rw [a10_eq,m10_eq]; decide +kernel
+def n11 : List Nat := [65,12,544,384]
+def a11 : List (List Nat) := [[33,18,516,136,320],[257,18,516,136,96],[257,66,36,136,528],[257,514,36,136,80],[513,18,36,136,320],[513,18,68,136,288]]
+def m11 : List (List Nat) := [[18,516,136,320]]
+theorem a11_eq : shortlistA sc n11 = a11 := by
+  unfold shortlistA; rw [fullL_eq,fuse,sf_eq]; decide +kernel
+theorem m11_eq : shortlistM 33 sc n11 = m11 := by
+  unfold shortlistM; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+theorem ok11 : checkSN 33 sc n11=true := by
+  apply checkSN_of_fast; unfold fastSN; rw [a11_eq,m11_eq]; decide +kernel
+def n12 : List Nat := [65,36,264,640]
+def a12 : List (List Nat) := [[33,18,68,520,384],[129,18,68,520,288],[129,18,260,520,96],[257,18,68,520,160],[257,18,516,136,96],[513,18,12,96,384],[513,18,68,136,288],[513,18,260,136,96]]
+def m12 : List (List Nat) := [[18,68,520,384]]
+theorem a12_eq : shortlistA sc n12 = a12 := by
+  unfold shortlistA; rw [fullL_eq,fuse,sf_eq]; decide +kernel
+theorem m12_eq : shortlistM 33 sc n12 = m12 := by
+  unfold shortlistM; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+theorem ok12 : checkSN 33 sc n12=true := by
+  apply checkSN_of_fast; unfold fastSN; rw [a12_eq,m12_eq]; decide +kernel
+def n13 : List Nat := [65,36,520,384]
+def a13 : List (List Nat) := [[33,18,68,264,640],[129,18,68,264,544],[129,18,516,264,96],[257,18,12,96,640],[257,18,68,136,544],[257,18,516,136,96],[513,18,68,264,160],[513,18,260,136,96]]
+def m13 : List (List Nat) := [[18,68,264,640]]
+theorem a13_eq : shortlistA sc n13 = a13 := by
+  unfold shortlistA; rw [fullL_eq,fuse,sf_eq]; decide +kernel
+theorem m13_eq : shortlistM 33 sc n13 = m13 := by
+  unfold shortlistM; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+theorem ok13 : checkSN 33 sc n13=true := by
+  apply checkSN_of_fast; unfold fastSN; rw [a13_eq,m13_eq]; decide +kernel
+def n14 : List Nat := [65,132,264,544]
+def a14 : List (List Nat) := [[33,18,68,520,384],[33,18,516,72,384],[33,18,516,136,320],[129,18,36,520,320],[129,18,68,520,288],[129,18,516,72,288],[257,18,68,520,160],[257,18,516,72,160],[513,18,12,160,320],[513,18,36,72,384],[513,18,36,136,320],[513,18,68,136,288]]
+def m14 : List (List Nat) := [[18,68,520,384],[18,516,72,384],[18,516,136,320]]
+theorem a14_eq : shortlistA sc n14 = a14 := by
+  unfold shortlistA; rw [fullL_eq,fuse,sf_eq]; decide +kernel
+theorem m14_eq : shortlistM 33 sc n14 = m14 := by
+  unfold shortlistM; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+theorem ok14 : checkSN 33 sc n14=true := by
+  apply checkSN_of_fast; unfold fastSN; rw [a14_eq,m14_eq]; decide +kernel
+def n15 : List Nat := [65,132,520,288]
+def a15 : List (List Nat) := [[33,18,68,264,640],[33,18,260,72,640],[33,18,260,136,576],[129,18,36,264,576],[129,18,68,264,544],[129,18,260,72,544],[257,18,12,160,576],[257,18,36,72,640],[257,18,36,136,576],[257,18,68,136,544],[513,18,68,264,160],[513,18,260,72,160]]
+def m15 : List (List Nat) := [[18,68,264,640],[18,260,72,640],[18,260,136,576]]
+theorem a15_eq : shortlistA sc n15 = a15 := by
+  unfold shortlistA; rw [fullL_eq,fuse,sf_eq]; decide +kernel
+theorem m15_eq : shortlistM 33 sc n15 = m15 := by
+  unfold shortlistM; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+theorem ok15 : checkSN 33 sc n15=true := by
+  apply checkSN_of_fast; unfold fastSN; rw [a15_eq,m15_eq]; decide +kernel
+def n16 : List Nat := [65,260,136,544]
+def a16 : List (List Nat) := [[33,18,68,520,384],[33,18,516,72,384],[129,18,68,520,288],[129,18,516,72,288],[257,18,36,72,640],[257,18,68,520,160],[257,18,516,72,160]]
+def m16 : List (List Nat) := [[18,68,520,384],[18,516,72,384]]
+theorem a16_eq : shortlistA sc n16 = a16 := by
+  unfold shortlistA; rw [fullL_eq,fuse,sf_eq]; decide +kernel
+theorem m16_eq : shortlistM 33 sc n16 = m16 := by
+  unfold shortlistM; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+theorem ok16 : checkSN 33 sc n16=true := by
+  apply checkSN_of_fast; unfold fastSN; rw [a16_eq,m16_eq]; decide +kernel
+def n17 : List Nat := [65,260,520,160]
+theorem ok17 : checkSN 33 sc n17=true := by
+  unfold checkSN; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+def n18 : List Nat := [65,516,136,288]
+def a18 : List (List Nat) := [[33,18,68,264,640],[33,18,260,72,640],[129,18,68,264,544],[129,18,260,72,544],[513,18,36,72,384],[513,18,68,264,160],[513,18,260,72,160]]
+def m18 : List (List Nat) := [[18,68,264,640],[18,260,72,640]]
+theorem a18_eq : shortlistA sc n18 = a18 := by
+  unfold shortlistA; rw [fullL_eq,fuse,sf_eq]; decide +kernel
+theorem m18_eq : shortlistM 33 sc n18 = m18 := by
+  unfold shortlistM; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+theorem ok18 : checkSN 33 sc n18=true := by
+  apply checkSN_of_fast; unfold fastSN; rw [a18_eq,m18_eq]; decide +kernel
+def n19 : List Nat := [65,516,264,160]
+theorem ok19 : checkSN 33 sc n19=true := by
+  unfold checkSN; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+def n20 : List Nat := [129,12,288,576]
+def a20 : List (List Nat) := [[33,18,260,72,640],[257,18,36,72,640],[257,18,132,72,544],[513,18,260,72,160],[513,130,36,72,272],[513,258,36,72,144]]
+def m20 : List (List Nat) := [[18,260,72,640]]
+theorem a20_eq : shortlistA sc n20 = a20 := by
+  unfold shortlistA; rw [fullL_eq,fuse,sf_eq]; decide +kernel
+theorem m20_eq : shortlistM 33 sc n20 = m20 := by
+  unfold shortlistM; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+theorem ok20 : checkSN 33 sc n20=true := by
+  apply checkSN_of_fast; unfold fastSN; rw [a20_eq,m20_eq]; decide +kernel
+def n21 : List Nat := [129,12,544,320]
+def a21 : List (List Nat) := [[33,18,516,72,384],[257,18,516,72,160],[257,130,36,72,528],[257,514,36,72,144],[513,18,36,72,384],[513,18,132,72,288]]
+def m21 : List (List Nat) := [[18,516,72,384]]
+theorem a21_eq : shortlistA sc n21 = a21 := by
+  unfold shortlistA; rw [fullL_eq,fuse,sf_eq]; decide +kernel
+theorem m21_eq : shortlistM 33 sc n21 = m21 := by
+  unfold shortlistM; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+theorem ok21 : checkSN 33 sc n21=true := by
+  apply checkSN_of_fast; unfold fastSN; rw [a21_eq,m21_eq]; decide +kernel
+def n22 : List Nat := [129,36,264,576]
+def a22 : List (List Nat) := [[33,18,132,520,320],[65,18,132,520,288],[65,18,260,520,160],[257,18,132,520,96],[257,18,516,72,160],[513,18,12,160,320],[513,18,132,72,288],[513,18,260,72,160]]
+def m22 : List (List Nat) := [[18,132,520,320]]
+theorem a22_eq : shortlistA sc n22 = a22 := by
+  unfold shortlistA; rw [fullL_eq,fuse,sf_eq]; decide +kernel
+theorem m22_eq : shortlistM 33 sc n22 = m22 := by
+  unfold shortlistM; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+theorem ok22 : checkSN 33 sc n22=true := by
+  apply checkSN_of_fast; unfold fastSN; rw [a22_eq,m22_eq]; decide +kernel
+def n23 : List Nat := [129,36,520,320]
+def a23 : List (List Nat) := [[33,18,132,264,576],[65,18,132,264,544],[65,18,516,264,160],[257,18,12,160,576],[257,18,132,72,544],[257,18,516,72,160],[513,18,132,264,96],[513,18,260,72,160]]
+def m23 : List (List Nat) := [[18,132,264,576]]
+theorem a23_eq : shortlistA sc n23 = a23 := by
+  unfold shortlistA; rw [fullL_eq,fuse,sf_eq]; decide +kernel
+theorem m23_eq : shortlistM 33 sc n23 = m23 := by
+  unfold shortlistM; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+theorem ok23 : checkSN 33 sc n23=true := by
+  apply checkSN_of_fast; unfold fastSN; rw [a23_eq,m23_eq]; decide +kernel
+def n24 : List Nat := [129,68,264,544]
+def a24 : List (List Nat) := [[33,18,132,520,320],[33,18,516,72,384],[33,18,516,136,320],[65,18,36,520,384],[65,18,132,520,288],[65,18,516,136,288],[257,18,132,520,96],[257,18,516,136,96],[513,18,12,96,384],[513,18,36,72,384],[513,18,36,136,320],[513,18,132,72,288]]
+def m24 : List (List Nat) := [[18,132,520,320],[18,516,72,384],[18,516,136,320]]
+theorem a24_eq : shortlistA sc n24 = a24 := by
+  unfold shortlistA; rw [fullL_eq,fuse,sf_eq]; decide +kernel
+theorem m24_eq : shortlistM 33 sc n24 = m24 := by
+  unfold shortlistM; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+theorem ok24 : checkSN 33 sc n24=true := by
+  apply checkSN_of_fast; unfold fastSN; rw [a24_eq,m24_eq]; decide +kernel
+def n25 : List Nat := [129,68,520,288]
+def a25 : List (List Nat) := [[33,18,132,264,576],[33,18,260,72,640],[33,18,260,136,576],[65,18,36,264,640],[65,18,132,264,544],[65,18,260,136,544],[257,18,12,96,640],[257,18,36,72,640],[257,18,36,136,576],[257,18,132,72,544],[513,18,132,264,96],[513,18,260,136,96]]
+def m25 : List (List Nat) := [[18,132,264,576],[18,260,72,640],[18,260,136,576]]
+theorem a25_eq : shortlistA sc n25 = a25 := by
+  unfold shortlistA; rw [fullL_eq,fuse,sf_eq]; decide +kernel
+theorem m25_eq : shortlistM 33 sc n25 = m25 := by
+  unfold shortlistM; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+theorem ok25 : checkSN 33 sc n25=true := by
+  apply checkSN_of_fast; unfold fastSN; rw [a25_eq,m25_eq]; decide +kernel
+def n26 : List Nat := [129,260,72,544]
+def a26 : List (List Nat) := [[33,18,132,520,320],[33,18,516,136,320],[65,18,132,520,288],[65,18,516,136,288],[257,18,36,136,576],[257,18,132,520,96],[257,18,516,136,96]]
+def m26 : List (List Nat) := [[18,132,520,320],[18,516,136,320]]
+theorem a26_eq : shortlistA sc n26 = a26 := by
+  unfold shortlistA; rw [fullL_eq,fuse,sf_eq]; decide +kernel
+theorem m26_eq : shortlistM 33 sc n26 = m26 := by
+  unfold shortlistM; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+theorem ok26 : checkSN 33 sc n26=true := by
+  apply checkSN_of_fast; unfold fastSN; rw [a26_eq,m26_eq]; decide +kernel
+def n27 : List Nat := [129,260,520,96]
+theorem ok27 : checkSN 33 sc n27=true := by
+  unfold checkSN; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+def n28 : List Nat := [129,516,72,288]
+def a28 : List (List Nat) := [[33,18,132,264,576],[33,18,260,136,576],[65,18,132,264,544],[65,18,260,136,544],[513,18,36,136,320],[513,18,132,264,96],[513,18,260,136,96]]
+def m28 : List (List Nat) := [[18,132,264,576],[18,260,136,576]]
+theorem a28_eq : shortlistA sc n28 = a28 := by
+  unfold shortlistA; rw [fullL_eq,fuse,sf_eq]; decide +kernel
+theorem m28_eq : shortlistM 33 sc n28 = m28 := by
+  unfold shortlistM; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+theorem ok28 : checkSN 33 sc n28=true := by
+  apply checkSN_of_fast; unfold fastSN; rw [a28_eq,m28_eq]; decide +kernel
+def n29 : List Nat := [129,516,264,96]
+theorem ok29 : checkSN 33 sc n29=true := by
+  unfold checkSN; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+def n30 : List Nat := [257,12,96,640]
+def a30 : List (List Nat) := [[33,18,68,520,384],[65,18,36,520,384],[65,18,260,520,160],[129,18,68,520,288],[129,66,36,520,272],[129,258,36,520,80]]
+def m30 : List (List Nat) := [[18,68,520,384]]
+theorem a30_eq : shortlistA sc n30 = a30 := by
+  unfold shortlistA; rw [fullL_eq,fuse,sf_eq]; decide +kernel
+theorem m30_eq : shortlistM 33 sc n30 = m30 := by
+  unfold shortlistM; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+theorem ok30 : checkSN 33 sc n30=true := by
+  apply checkSN_of_fast; unfold fastSN; rw [a30_eq,m30_eq]; decide +kernel
+def n31 : List Nat := [257,12,160,576]
+def a31 : List (List Nat) := [[33,18,132,520,320],[65,18,132,520,288],[65,130,36,520,272],[65,258,36,520,144],[129,18,36,520,320],[129,18,260,520,96]]
+def m31 : List (List Nat) := [[18,132,520,320]]
+theorem a31_eq : shortlistA sc n31 = a31 := by
+  unfold shortlistA; rw [fullL_eq,fuse,sf_eq]; decide +kernel
+theorem m31_eq : shortlistM 33 sc n31 = m31 := by
+  unfold shortlistM; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+theorem ok31 : checkSN 33 sc n31=true := by
+  apply checkSN_of_fast; unfold fastSN; rw [a31_eq,m31_eq]; decide +kernel
+def n32 : List Nat := [257,36,72,640]
+def a32 : List (List Nat) := [[33,18,260,136,576],[65,18,132,520,288],[65,18,260,136,544],[129,18,12,288,576],[129,18,68,520,288],[129,18,260,520,96],[513,18,68,136,288],[513,18,260,136,96]]
+def m32 : List (List Nat) := [[18,260,136,576]]
+theorem a32_eq : shortlistA sc n32 = a32 := by
+  unfold shortlistA; rw [fullL_eq,fuse,sf_eq]; decide +kernel
+theorem m32_eq : shortlistM 33 sc n32 = m32 := by
+  unfold shortlistM; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+theorem ok32 : checkSN 33 sc n32=true := by
+  apply checkSN_of_fast; unfold fastSN; rw [a32_eq,m32_eq]; decide +kernel
+def n33 : List Nat := [257,36,136,576]
+def a33 : List (List Nat) := [[33,18,260,72,640],[65,18,12,288,640],[65,18,132,520,288],[65,18,260,520,160],[129,18,68,520,288],[129,18,260,72,544],[513,18,132,72,288],[513,18,260,72,160]]
+def m33 : List (List Nat) := [[18,260,72,640]]
+theorem a33_eq : shortlistA sc n33 = a33 := by
+  unfold shortlistA; rw [fullL_eq,fuse,sf_eq]; decide +kernel
+theorem m33_eq : shortlistM 33 sc n33 = m33 := by
+  unfold shortlistM; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+theorem ok33 : checkSN 33 sc n33=true := by
+  apply checkSN_of_fast; unfold fastSN; rw [a33_eq,m33_eq]; decide +kernel
+def n34 : List Nat := [257,68,136,544]
+theorem ok34 : checkSN 33 sc n34=true := by
+  unfold checkSN; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+def n35 : List Nat := [257,68,520,160]
+def a35 : List (List Nat) := [[33,18,132,264,576],[33,18,260,136,576],[65,18,36,264,640],[65,18,132,264,544],[65,18,260,136,544],[513,18,132,264,96],[513,18,260,136,96]]
+def m35 : List (List Nat) := [[18,132,264,576],[18,260,136,576]]
+theorem a35_eq : shortlistA sc n35 = a35 := by
+  unfold shortlistA; rw [fullL_eq,fuse,sf_eq]; decide +kernel
+theorem m35_eq : shortlistM 33 sc n35 = m35 := by
+  unfold shortlistM; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+theorem ok35 : checkSN 33 sc n35=true := by
+  apply checkSN_of_fast; unfold fastSN; rw [a35_eq,m35_eq]; decide +kernel
+def n36 : List Nat := [257,132,72,544]
+theorem ok36 : checkSN 33 sc n36=true := by
+  unfold checkSN; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+def n37 : List Nat := [257,132,520,96]
+def a37 : List (List Nat) := [[33,18,68,264,640],[33,18,260,72,640],[129,18,36,264,576],[129,18,68,264,544],[129,18,260,72,544],[513,18,68,264,160],[513,18,260,72,160]]
+def m37 : List (List Nat) := [[18,68,264,640],[18,260,72,640]]
+theorem a37_eq : shortlistA sc n37 = a37 := by
+  unfold shortlistA; rw [fullL_eq,fuse,sf_eq]; decide +kernel
+theorem m37_eq : shortlistM 33 sc n37 = m37 := by
+  unfold shortlistM; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+theorem ok37 : checkSN 33 sc n37=true := by
+  apply checkSN_of_fast; unfold fastSN; rw [a37_eq,m37_eq]; decide +kernel
+def n38 : List Nat := [257,516,72,160]
+def a38 : List (List Nat) := [[33,18,132,264,576],[33,18,132,520,320],[33,18,260,136,576],[65,18,132,264,544],[65,18,260,136,544],[129,18,12,544,320],[129,18,36,264,576],[129,18,36,520,320],[129,18,260,520,96],[513,18,36,136,320],[513,18,132,264,96],[513,18,260,136,96]]
+def m38 : List (List Nat) := [[18,132,264,576],[18,132,520,320],[18,260,136,576]]
+theorem a38_eq : shortlistA sc n38 = a38 := by
+  unfold shortlistA; rw [fullL_eq,fuse,sf_eq]; decide +kernel
+theorem m38_eq : shortlistM 33 sc n38 = m38 := by
+  unfold shortlistM; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+theorem ok38 : checkSN 33 sc n38=true := by
+  apply checkSN_of_fast; unfold fastSN; rw [a38_eq,m38_eq]; decide +kernel
+def n39 : List Nat := [257,516,136,96]
+def a39 : List (List Nat) := [[33,18,68,264,640],[33,18,68,520,384],[33,18,260,72,640],[65,18,12,544,384],[65,18,36,264,640],[65,18,36,520,384],[65,18,260,520,160],[129,18,68,264,544],[129,18,260,72,544],[513,18,36,72,384],[513,18,68,264,160],[513,18,260,72,160]]
+def m39 : List (List Nat) := [[18,68,264,640],[18,68,520,384],[18,260,72,640]]
+theorem a39_eq : shortlistA sc n39 = a39 := by
+  unfold shortlistA; rw [fullL_eq,fuse,sf_eq]; decide +kernel
+theorem m39_eq : shortlistM 33 sc n39 = m39 := by
+  unfold shortlistM; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+theorem ok39 : checkSN 33 sc n39=true := by
+  apply checkSN_of_fast; unfold fastSN; rw [a39_eq,m39_eq]; decide +kernel
+def n40 : List Nat := [513,12,96,384]
+def a40 : List (List Nat) := [[33,18,68,264,640],[65,18,36,264,640],[65,18,516,264,160],[129,18,68,264,544],[129,66,36,264,528],[129,514,36,264,80]]
+def m40 : List (List Nat) := [[18,68,264,640]]
+theorem a40_eq : shortlistA sc n40 = a40 := by
+  unfold shortlistA; rw [fullL_eq,fuse,sf_eq]; decide +kernel
+theorem m40_eq : shortlistM 33 sc n40 = m40 := by
+  unfold shortlistM; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+theorem ok40 : checkSN 33 sc n40=true := by
+  apply checkSN_of_fast; unfold fastSN; rw [a40_eq,m40_eq]; decide +kernel
+def n41 : List Nat := [513,12,160,320]
+def a41 : List (List Nat) := [[33,18,132,264,576],[65,18,132,264,544],[65,130,36,264,528],[65,514,36,264,144],[129,18,36,264,576],[129,18,516,264,96]]
+def m41 : List (List Nat) := [[18,132,264,576]]
+theorem a41_eq : shortlistA sc n41 = a41 := by
+  unfold shortlistA; rw [fullL_eq,fuse,sf_eq]; decide +kernel
+theorem m41_eq : shortlistM 33 sc n41 = m41 := by
+  unfold shortlistM; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+theorem ok41 : checkSN 33 sc n41=true := by
+  apply checkSN_of_fast; unfold fastSN; rw [a41_eq,m41_eq]; decide +kernel
+def n42 : List Nat := [513,36,72,384]
+def a42 : List (List Nat) := [[33,18,516,136,320],[65,18,132,264,544],[65,18,516,136,288],[129,18,12,544,320],[129,18,68,264,544],[129,18,516,264,96],[257,18,68,136,544],[257,18,516,136,96]]
+def m42 : List (List Nat) := [[18,516,136,320]]
+theorem a42_eq : shortlistA sc n42 = a42 := by
+  unfold shortlistA; rw [fullL_eq,fuse,sf_eq]; decide +kernel
+theorem m42_eq : shortlistM 33 sc n42 = m42 := by
+  unfold shortlistM; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+theorem ok42 : checkSN 33 sc n42=true := by
+  apply checkSN_of_fast; unfold fastSN; rw [a42_eq,m42_eq]; decide +kernel
+def n43 : List Nat := [513,36,136,320]
+def a43 : List (List Nat) := [[33,18,516,72,384],[65,18,12,544,384],[65,18,132,264,544],[65,18,516,264,160],[129,18,68,264,544],[129,18,516,72,288],[257,18,132,72,544],[257,18,516,72,160]]
+def m43 : List (List Nat) := [[18,516,72,384]]
+theorem a43_eq : shortlistA sc n43 = a43 := by
+  unfold shortlistA; rw [fullL_eq,fuse,sf_eq]; decide +kernel
+theorem m43_eq : shortlistM 33 sc n43 = m43 := by
+  unfold shortlistM; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+theorem ok43 : checkSN 33 sc n43=true := by
+  apply checkSN_of_fast; unfold fastSN; rw [a43_eq,m43_eq]; decide +kernel
+def n44 : List Nat := [513,68,136,288]
+theorem ok44 : checkSN 33 sc n44=true := by
+  unfold checkSN; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+def n45 : List Nat := [513,68,264,160]
+def a45 : List (List Nat) := [[33,18,132,520,320],[33,18,516,136,320],[65,18,36,520,384],[65,18,132,520,288],[65,18,516,136,288],[257,18,132,520,96],[257,18,516,136,96]]
+def m45 : List (List Nat) := [[18,132,520,320],[18,516,136,320]]
+theorem a45_eq : shortlistA sc n45 = a45 := by
+  unfold shortlistA; rw [fullL_eq,fuse,sf_eq]; decide +kernel
+theorem m45_eq : shortlistM 33 sc n45 = m45 := by
+  unfold shortlistM; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+theorem ok45 : checkSN 33 sc n45=true := by
+  apply checkSN_of_fast; unfold fastSN; rw [a45_eq,m45_eq]; decide +kernel
+def n46 : List Nat := [513,132,72,288]
+theorem ok46 : checkSN 33 sc n46=true := by
+  unfold checkSN; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+def n47 : List Nat := [513,132,264,96]
+def a47 : List (List Nat) := [[33,18,68,520,384],[33,18,516,72,384],[129,18,36,520,320],[129,18,68,520,288],[129,18,516,72,288],[257,18,68,520,160],[257,18,516,72,160]]
+def m47 : List (List Nat) := [[18,68,520,384],[18,516,72,384]]
+theorem a47_eq : shortlistA sc n47 = a47 := by
+  unfold shortlistA; rw [fullL_eq,fuse,sf_eq]; decide +kernel
+theorem m47_eq : shortlistM 33 sc n47 = m47 := by
+  unfold shortlistM; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+theorem ok47 : checkSN 33 sc n47=true := by
+  apply checkSN_of_fast; unfold fastSN; rw [a47_eq,m47_eq]; decide +kernel
+def n48 : List Nat := [513,260,72,160]
+def a48 : List (List Nat) := [[33,18,132,264,576],[33,18,132,520,320],[33,18,516,136,320],[65,18,132,520,288],[65,18,516,136,288],[129,18,12,288,576],[129,18,36,264,576],[129,18,36,520,320],[129,18,516,264,96],[257,18,36,136,576],[257,18,132,520,96],[257,18,516,136,96]]
+def m48 : List (List Nat) := [[18,132,264,576],[18,132,520,320],[18,516,136,320]]
+theorem a48_eq : shortlistA sc n48 = a48 := by
+  unfold shortlistA; rw [fullL_eq,fuse,sf_eq]; decide +kernel
+theorem m48_eq : shortlistM 33 sc n48 = m48 := by
+  unfold shortlistM; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+theorem ok48 : checkSN 33 sc n48=true := by
+  apply checkSN_of_fast; unfold fastSN; rw [a48_eq,m48_eq]; decide +kernel
+def n49 : List Nat := [513,260,136,96]
+def a49 : List (List Nat) := [[33,18,68,264,640],[33,18,68,520,384],[33,18,516,72,384],[65,18,12,288,640],[65,18,36,264,640],[65,18,36,520,384],[65,18,516,264,160],[129,18,68,520,288],[129,18,516,72,288],[257,18,36,72,640],[257,18,68,520,160],[257,18,516,72,160]]
+def m49 : List (List Nat) := [[18,68,264,640],[18,68,520,384],[18,516,72,384]]
+theorem a49_eq : shortlistA sc n49 = a49 := by
+  unfold shortlistA; rw [fullL_eq,fuse,sf_eq]; decide +kernel
+theorem m49_eq : shortlistM 33 sc n49 = m49 := by
+  unfold shortlistM; rw [nearL_eq,fuse,sm_eq]; decide +kernel
+theorem ok49 : checkSN 33 sc n49=true := by
+  apply checkSN_of_fast; unfold fastSN; rw [a49_eq,m49_eq]; decide +kernel
+theorem short_prefix : checkS 18 33 sc=true := by
+  unfold checkS; rw [ns_eq]; change ([n0,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15,n16,n17,n18,n19,n20,n21,n22,n23,n24,n25,n26,n27,n28,n29,n30,n31,n32,n33,n34,n35,n36,n37,n38,n39,n40,n41,n42,n43,n44,n45,n46,n47,n48,n49] : List (List Nat)).all (checkSN 33 sc)=true
+  simp only [List.all_cons,List.all_nil,ok0,ok1,ok2,ok3,ok4,ok5,ok6,ok7,ok8,ok9,ok10,ok11,ok12,ok13,ok14,ok15,ok16,ok17,ok18,ok19,ok20,ok21,ok22,ok23,ok24,ok25,ok26,ok27,ok28,ok29,ok30,ok31,ok32,ok33,ok34,ok35,ok36,ok37,ok38,ok39,ok40,ok41,ok42,ok43,ok44,ok45,ok46,ok47,ok48,ok49,Bool.and_self]
+#print axioms short_prefix
+end ShanRankNineArithmetic.B51Geometry.LooseTransport20.R15X18X33P0

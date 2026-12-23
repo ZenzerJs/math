@@ -1,0 +1,214 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=1.05in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The symmetric transversal coefficient at uniformity nine},pdfsubject={Proof overview and guide to the Lean formalization}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{myheadings}
+\markright{\small Open Math Lab\quad / \quad Combinatorics\hfill Uniformity nine\qquad}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small OPEN MATH LAB \quad / \quad PROOF OVERVIEW}\\[14pt]
+{\LARGE The symmetric transversal coefficient\\[5pt] at uniformity nine}\\[12pt]
+22 December 2026
+\end{center}
+
+\begin{abstract}
+A transversal of a hypergraph meets every edge. The Lean proof shows that a finite
+linear intersecting $9$-uniform hypergraph has a transversal of size
+at most one tenth of its total number of vertices and edges. A single
+edge attains equality. We explain the reduction to a matching problem
+on fourteen labels and how the accompanying Lean proof checks the
+remaining finite cases.
+\end{abstract}
+
+\section{The bound}
+Write $n=|V(H)|$ and $m=|E(H)|$. Each edge is a set of nine vertices.
+The two incidence conditions together say that any two different edges
+share exactly one vertex. Write $\tau(H)$ for the smallest size of a
+subset of $V(H)$ meeting every edge.
+
+\begin{theorem}\label{main}
+Every finite linear intersecting $9$-uniform hypergraph $H$ satisfies
+\[
+                 10\tau(H)\le n+m.
+\]
+The coefficient $1/10$ is best possible.
+\end{theorem}
+
+\noindent
+Indeed, an edge on nine vertices with no other vertices or edges
+has $n+m=10$ and $\tau=1$. An empty family has $\tau=0$.
+Isolated vertices only increase the right side. Whenever $m>0$,
+any edge is itself a transversal, so $\tau\le9$.
+
+Theorem~\ref{main} answers the case $r=9$ of Shan's Problem~8.3
+\cite{shan}. Earlier work of V\'azquez-\'Avila~\cite{vazquez} and
+a presentation by V\'azquez-\'Avila and Becerra Solis~\cite{smm}
+concern the same coefficient problem. Fong~\cite{fong} gives a
+formalization at uniformity eight. The present theorem makes no
+claim for all higher uniformities or about all equality cases.
+
+\paragraph{Reading the proof.}
+The argument starts with degree counts and ends with a cover of
+eight blocks in a dual incidence structure. The intervening steps
+include finite exclusions. This article explains where each exclusion
+enters. The full proofs of those steps are in the accompanying Lean
+sources. The final page gives the entry points for checking them.
+
+\newpage
+\section{From a counterexample to fourteen labels}
+Suppose $H$ is a counterexample of minimum vertex order. Remove
+isolates and put $t=\tau(H)$ and $d=\Delta(H)$. Then $2\le t\le9$
+and $n+m\le10t-1$. If a vertex has degree $d\ge9$, delete it and all
+its incident edges. A transversal of the smaller system extends by
+one vertex. Minimality gives $10t\le (n-1)+(m-d)+10\le n+m$, a
+contradiction. Thus $d\le8$.
+
+\paragraph{Counting.}
+For a nonempty residual family of $M$ edges on $N$ vertices with
+degrees $d_x$, maximum $D$ and transversal number at least $T$, we have
+\[
+ \sum_x d_x=9M,\qquad \sum_x\binom{d_x}{2}=\binom M2.
+\]
+Selecting a point of maximum degree and then pairing the remaining
+edges gives $T\le1+\lceil(M-D)/2\rceil$. Counting all other edges
+through the points of one edge gives the opposite bound below.
+\[
+ D+2T-3\le M\le 1+9(D-1),\quad N\ge1+8D,\quad
+ ND\ge9M,\quad N(M+8)\ge81M.
+\]
+The last inequality follows by Cauchy--Schwarz from the two sums.
+
+The arithmetic part of the formal proof uses both degree moments,
+recursive deletion and additional small-family exclusions. Together
+these reduce the argument to checking four parameter choices
+\[
+ (t,m,d,n)\in\{(9,25,4,63),(9,25,4,64),(9,26,5,63),(9,26,4,63)\}.
+\]
+The two 25-edge cases and the degree-five case have separate
+certificates. We follow the remaining case, where $90>89$ makes the
+proposed bound fail by exactly one if such a system exists.
+
+\paragraph{Duality.}
+Label the 26 edges. Each vertex now gives the block of labels of
+edges containing it. Each pair of labels occurs in exactly one block,
+and each label occurs nine times. The 63 blocks comprise one pair,
+sixteen triples and 46 quadruples. To see this, let $a_i$ count
+blocks of size $i$. Then $\sum(4-i)a_i=18$ and
+$\sum\binom{4-i}{2}a_i=1$ by the two moments. Hence $a_1=0$,
+$a_2=1$, $a_3=16$ and $a_4=46$.
+
+The four-star exclusion rules out four disjoint quadruples. For a
+packing of three, let $f$ count the smaller blocks entirely inside
+the twelve covered labels. The checked counting argument gives at
+least 1,300 such packings and $\sum f\le2,472$. Since $2,472<2(1,300)$,
+some packing has $f\le1$. Fix it and write $Y$ for the fourteen
+uncovered labels.
+
+\newpage
+\section{The matching and the resulting cover}
+Intersect each block with $Y$ and keep the nonempty traces, counting
+blocks separately. Every unchosen quadruple meets each chosen one in
+at most one label. It therefore has a nonempty trace. A trace of size
+four would contradict the four-star exclusion. If $b_i$ counts the
+traces of size $i$, we obtain
+\[
+ b_1+b_2+b_3=60-f,\quad b_1+2b_2+3b_3=126,\quad b_2+3b_3=91.
+\]
+Here $126=14\cdot9$ counts incidences and $91=\binom{14}2$ counts
+pairs. Subtraction gives $b_3=25-f$, hence 24 or 25 triples.
+
+For a label $y\in Y$ let $d_i(y)$ count the size-$i$ traces through
+$y$. The nine incidences and thirteen pairs at $y$ imply
+$d_3(y)-d_1(y)=4$. Thus every label belongs to at least four triples.
+Two distinct triples cannot share a pair, since each pair occurs only
+once in the original blocks.
+
+\begin{lemma}\label{matching}
+A linear family of 24 or 25 triples on fourteen labels with minimum
+degree at least four contains four pairwise disjoint triples.
+\end{lemma}
+
+\paragraph{Using the lemma.}
+The four triples cover twelve labels of $Y$. Take their four original
+blocks, the three chosen quadruples, and the unique block containing
+the two labels left over. These at most eight blocks cover all 26
+labels. In the original hypergraph their vertices form a transversal
+of size at most eight, contradicting $t=9$.
+
+\paragraph{How the finite proof of Lemma~\ref{matching} works.}
+Suppose that there is no matching of size four. After choosing two
+disjoint triples, the triples on the eight remaining labels must
+intersect pairwise. If $M_j$ counts matchings of size $j$, then the
+sum of the remainder sizes over the $M_2$ pairs is $3M_3$. Each
+matching of size three contributes once for each of its three pairs.
+The signed moment calculation proves $3M_3>3M_2$. In particular some
+pair leaves at least four triples.
+
+Four triples through a common point would require nine labels, so
+the remainder has maximum degree at most three. Counting its triples
+through any one of them now gives at most seven. The proof handles
+the five-, six- and seven-triple possibilities by finite exclusions.
+In the four-triple case the degree counts $(a_1,a_2,a_3)$ on the
+support are $(0,6,0)$ or $(3,3,1)$. These give the Pasch configuration
+and the configuration represented by $123,145,167,246$, respectively.
+The formal proof rules out extensions of both shapes to a family
+satisfying the hypotheses and lacking the required matching.
+
+\newpage
+\section{Checking the formal proof}
+The source tree is rooted at \texttt{lean/src/}. The following files
+identify the mathematical interfaces in the order used above.
+
+\begin{itemize}\raggedright
+\item \texttt{B51Four5444PinIntegrated.lean} defines the hypergraph
+and its transversal number, reduces to the four parameter choices,
+and proves the last reduction assuming the two geometric inputs.
+\item \texttt{FourQuadOriginalComplete.lean} supplies the four-star
+exclusion. \texttt{RankNineJoinedFromMatcher.lean} then requires only
+the fourteen-label matching statement.
+\item \texttt{Dense14ActualMomentReplay.lean} proves the signed moment
+identity. \texttt{ShanDenseFiveAllClosed.lean} assembles all fifteen
+normalized cases for a remainder of size five.
+\item \texttt{Fano2427Repair.lean} handles an exceptional configuration
+by strengthening the search conditions. The implication needed here
+takes an actual candidate into one of the checked domains.
+\item \texttt{Dense14MatcherOnlyTwo22.lean} reduces the matching
+statement to the last two physical exclusions.
+\texttt{FinalActualR36.lean} and \texttt{FinalActualR37.lean} provide
+them. \texttt{RankNineCoefficientFinal22.lean} completes the theorem.
+\end{itemize}
+
+The independent check in \texttt{verification/Check.lean} applies
+the theorem to an arbitrary hypergraph $H$ and natural number $t$.
+Its only premises are validity and the assertion that $t$ is the
+minimum transversal size. The source-only replay comprises 26,803
+proof modules and one literal type check. The instructions in
+\texttt{LEAN\_VERIFICATION.md} explain how to reproduce it and inspect
+the axiom report. The formal proof uses no assumption that maximal
+transversal number forces maximum degree nine.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\bibitem{shan} E. Shan, \emph{Upper bounds on the transversal number of
+intersecting hypergraphs and applications to finite geometry} (2026),
+\href{https://arxiv.org/abs/2612.20621v1}{arXiv:2612.20621v1}, Problem 8.3.
+\bibitem{vazquez} A. V\'azquez-\'Avila, \emph{A note on Tuza constant for
+the transversal number of intersecting uniform linear systems},
+RAIRO Oper. Res. \textbf{60} (2026), 2517--2523.
+\href{https://doi.org/10.1051/ro/2026085}{doi:10.1051/ro/2026085}.
+\bibitem{smm} A. V\'azquez-\'Avila and A. Becerra Solis, SMM presentation,
+October 2026, \href{https://www.youtube.com/watch?v=Kc3gFRSGL3U&t=510s}{recording at 8:30}.
+\bibitem{fong} M. Fong, \emph{Transversal bound for linear intersecting
+8-uniform hypergraphs}, \href{https://github.com/matthewfongappdev-lgtm/shan-transversal-r8}{Lean formalization} (2026).
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,9 @@
+import F2426CapQ8Table
+
+namespace ShanDenseSearch.Fano2426Cap012.F2426CapQ8
+open Fano2424.DAG Fano2424.Fast Fano13 Fano12 Fano2426Numeric
+set_option maxRecDepth 16000
+set_option maxHeartbeats 0
+private def t351 : Nat := 0xdb740db700c23c0a10407d6c0621c0379c1000000000000000000000000000021206001a0037980db6c0db680d6680d1200ce180c83c3000000000000000000000000000000000143000317c0db640c280028e40d8d4026100260db00db6002004026780da000294c0c2840d959d002bdc005f4003f40db5c0da180da100da085
+theorem test351 : Fano2425Compress.CapFast.batch 15 E m 14040 7 t351 = true := by decide +kernel
+end ShanDenseSearch.Fano2426Cap012.F2426CapQ8

@@ -1,0 +1,9 @@
+import F2427FU2A0Table
+
+namespace ShanDenseSearch.Fano2427Weak2.F2427FU2A0
+open Fano2424.DAG Fano2424.Fast Fano13 Fano2427Design
+set_option maxRecDepth 16000
+set_option maxHeartbeats 0
+private def t543 : Nat := 0x21f0c21f081c07816130101140b1e0058201000000000000000000000000000021206001a00581c21f0421f00208b41f16c1e01c1ce78300000000000000000000000000000000014300007641ce740453c21efc218e42128420c1c5
+theorem test543 : Fano2424.Fast.batch 16 E m 34752 5 t543 = true := by decide +kernel
+end ShanDenseSearch.Fano2427Weak2.F2427FU2A0

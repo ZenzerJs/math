@@ -1,0 +1,47 @@
+import FourOnePin17G180
+
+set_option maxRecDepth 16000
+set_option maxHeartbeats 0
+open OML.MaskRUP
+namespace ShanRankNineArithmetic.B51Geometry.FourSix.MaskClause.FourOne
+private def FourOnePin17t360 : Array Tag := #[.sameBlock 0 2 129,.sameBlock 0 2 132,.sameBlock 0 2 257,.sameBlock 0 2 260,.sameBlock 0 2 264,.sameBlock 0 2 272,.sameBlock 0 2 288,.sameBlock 0 2 384,.sameBlock 0 2 514,.twoTriples 0 2 37 14,.twoTriples 0 2 37 19,.twoTriples 0 2 73 14,.twoTriples 0 2 73 37,.sameBlock 0 3 20,.sameBlock 0 3 24,.sameBlock 0 3 37,.sameBlock 0 3 40,.sameBlock 0 3 48]
+private theorem FourOnePin17pass360 : chunk FourOnePin17.db FourOnePin17Pins 360 FourOnePin17t360 = true := by decide +kernel
+theorem FourOnePin17Prefix378 {rs : List (List Nat)} (h : AnchorSpec canon rs) (hs : ∀ p∈FourOnePin17Pins,chosen rs p) : Prefix (actual rs) FourOnePin17.db 378 :=
+  appendChunk h hs (FourOnePin17Prefix360 h hs) FourOnePin17pass360
+private def FourOnePin17t378 : Array Tag := #[.sameBlock 0 3 80,.sameBlock 0 3 96,.sameBlock 0 3 257,.sameBlock 0 3 260,.sameBlock 0 3 264,.sameBlock 0 3 272,.sameBlock 0 3 288,.sameBlock 0 3 320,.sameBlock 0 3 514,.twoTriples 0 3 37 14,.twoTriples 0 3 37 19,.twoTriples 0 3 37 73,.twoTriples 0 3 73 14,.sameBlock 1 2 24,.sameBlock 1 2 34,.sameBlock 1 2 40,.sameBlock 1 2 48,.sameBlock 1 2 129]
+private theorem FourOnePin17pass378 : chunk FourOnePin17.db FourOnePin17Pins 378 FourOnePin17t378 = true := by decide +kernel
+theorem FourOnePin17Prefix396 {rs : List (List Nat)} (h : AnchorSpec canon rs) (hs : ∀ p∈FourOnePin17Pins,chosen rs p) : Prefix (actual rs) FourOnePin17.db 396 :=
+  appendChunk h hs (FourOnePin17Prefix378 h hs) FourOnePin17pass378
+private def FourOnePin17t396 : Array Tag := #[.sameBlock 1 2 130,.sameBlock 1 2 136,.sameBlock 1 2 144,.sameBlock 1 2 160,.sameBlock 1 2 257,.sameBlock 1 2 258,.sameBlock 1 2 264,.sameBlock 1 2 272,.sameBlock 1 2 288,.sameBlock 1 2 384,.sameBlock 1 2 516,.twoTriples 1 2 73 14,.sameBlock 1 3 24,.sameBlock 1 3 34,.sameBlock 1 3 40,.sameBlock 1 3 48,.sameBlock 1 3 80,.sameBlock 1 3 96]
+private theorem FourOnePin17pass396 : chunk FourOnePin17.db FourOnePin17Pins 396 FourOnePin17t396 = true := by decide +kernel
+theorem FourOnePin17Prefix414 {rs : List (List Nat)} (h : AnchorSpec canon rs) (hs : ∀ p∈FourOnePin17Pins,chosen rs p) : Prefix (actual rs) FourOnePin17.db 414 :=
+  appendChunk h hs (FourOnePin17Prefix396 h hs) FourOnePin17pass396
+private def FourOnePin17t414 : Array Tag := #[.sameBlock 1 3 257,.sameBlock 1 3 258,.sameBlock 1 3 264,.sameBlock 1 3 272,.sameBlock 1 3 288,.sameBlock 1 3 320,.sameBlock 1 3 516,.twoTriples 1 3 19 14,.twoTriples 1 3 19 37,.twoTriples 1 3 73 14,.twoTriples 1 3 73 37,.sameBlock 2 3 20,.sameBlock 2 3 24,.sameBlock 2 3 34,.sameBlock 2 3 40,.sameBlock 2 3 48,.sameBlock 2 3 257,.sameBlock 2 3 258]
+private theorem FourOnePin17pass414 : chunk FourOnePin17.db FourOnePin17Pins 414 FourOnePin17t414 = true := by decide +kernel
+theorem FourOnePin17Prefix432 {rs : List (List Nat)} (h : AnchorSpec canon rs) (hs : ∀ p∈FourOnePin17Pins,chosen rs p) : Prefix (actual rs) FourOnePin17.db 432 :=
+  appendChunk h hs (FourOnePin17Prefix414 h hs) FourOnePin17pass414
+private def FourOnePin17t432 : Array Tag := #[.sameBlock 2 3 260,.sameBlock 2 3 264,.sameBlock 2 3 272,.sameBlock 2 3 288,.sameBlock 2 3 576,.twoTriples 2 3 14 19,.twoTriples 2 3 14 37,.twoTriples 2 3 19 73,.twoTriples 2 3 37 14,.twoTriples 2 3 37 19,.forbidden [(0,48),(1,257),(3,640)],.forbidden [(0,48),(2,257),(3,640)],.forbidden [(0,257),(1,48),(3,640)],.forbidden [(1,48),(2,257),(3,640)],.forbidden [(0,257),(2,48),(3,640)],.forbidden [(1,257),(2,48),(3,640)],.forbidden [(0,132),(1,48),(3,258)],.forbidden [(0,132),(1,258),(2,48)]]
+private theorem FourOnePin17pass432 : chunk FourOnePin17.db FourOnePin17Pins 432 FourOnePin17t432 = true := by decide +kernel
+theorem FourOnePin17Prefix450 {rs : List (List Nat)} (h : AnchorSpec canon rs) (hs : ∀ p∈FourOnePin17Pins,chosen rs p) : Prefix (actual rs) FourOnePin17.db 450 :=
+  appendChunk h hs (FourOnePin17Prefix432 h hs) FourOnePin17pass432
+private def FourOnePin17t450 : Array Tag := #[.forbidden [(0,132),(1,258),(3,48)],.forbidden [(0,20),(1,288),(3,640)],.forbidden [(0,20),(2,288),(3,640)],.forbidden [(0,288),(2,20),(3,640)],.forbidden [(1,288),(2,20),(3,640)],.forbidden [(0,288),(2,576),(3,14)],.forbidden [(1,288),(2,576),(3,14)],.forbidden [(0,288),(2,14),(3,640)],.forbidden [(1,288),(2,14),(3,640)],.forbidden [(0,129),(1,288),(2,576)],.forbidden [(0,129),(2,576),(3,288)],.forbidden [(0,288),(1,129),(2,576)],.forbidden [(1,129),(2,576),(3,288)],.forbidden [(0,24),(1,258),(2,576)],.forbidden [(0,24),(2,576),(3,258)],.forbidden [(1,24),(2,576),(3,258)],.forbidden [(1,258),(2,576),(3,24)],.forbidden [(0,257),(2,14),(3,640)]]
+private theorem FourOnePin17pass450 : chunk FourOnePin17.db FourOnePin17Pins 450 FourOnePin17t450 = true := by decide +kernel
+theorem FourOnePin17Prefix468 {rs : List (List Nat)} (h : AnchorSpec canon rs) (hs : ∀ p∈FourOnePin17Pins,chosen rs p) : Prefix (actual rs) FourOnePin17.db 468 :=
+  appendChunk h hs (FourOnePin17Prefix450 h hs) FourOnePin17pass450
+private def FourOnePin17t468 : Array Tag := #[.forbidden [(0,132),(1,40),(2,576)],.forbidden [(0,132),(2,576),(3,40)],.forbidden [(0,384),(2,576),(3,14)],.forbidden [(1,384),(2,576),(3,14)],.forbidden [(0,514),(1,48),(2,260)],.forbidden [(0,514),(1,48),(3,260)],.forbidden [(0,514),(2,48),(3,260)],.forbidden [(0,514),(2,260),(3,48)],.forbidden [(1,80),(2,14),(3,257)],.forbidden [(0,24),(1,384),(2,576)],.forbidden [(0,384),(1,24),(2,576)],.forbidden [(0,384),(2,576),(3,24)],.forbidden [(1,384),(2,576),(3,24)],.forbidden [(0,40),(2,576),(3,260)],.forbidden [(0,260),(1,40),(2,576)],.forbidden [(1,40),(2,576),(3,260)],.forbidden [(0,260),(2,576),(3,40)],.forbidden [(0,48),(1,384),(2,576)]]
+private theorem FourOnePin17pass468 : chunk FourOnePin17.db FourOnePin17Pins 468 FourOnePin17t468 = true := by decide +kernel
+theorem FourOnePin17Prefix486 {rs : List (List Nat)} (h : AnchorSpec canon rs) (hs : ∀ p∈FourOnePin17Pins,chosen rs p) : Prefix (actual rs) FourOnePin17.db 486 :=
+  appendChunk h hs (FourOnePin17Prefix468 h hs) FourOnePin17pass468
+private def FourOnePin17t486 : Array Tag := #[.forbidden [(0,384),(1,48),(2,576)],.forbidden [(0,384),(2,576),(3,48)],.forbidden [(1,384),(2,576),(3,48)],.forbidden [(0,514),(1,136),(3,320)],.forbidden [(0,514),(1,320),(2,136)],.forbidden [(0,514),(2,136),(3,320)],.forbidden [(0,160),(2,576),(3,14)],.forbidden [(1,160),(2,576),(3,14)],.forbidden [(0,192),(2,48),(3,257)],.forbidden [(1,192),(2,48),(3,257)],.forbidden [(0,192),(2,257),(3,48)],.forbidden [(1,192),(2,257),(3,48)],.forbidden [(0,160),(2,576),(3,260)],.forbidden [(0,260),(1,160),(2,576)],.forbidden [(1,160),(2,576),(3,260)],.forbidden [(0,514),(1,160),(2,20)],.forbidden [(0,514),(1,160),(3,20)],.forbidden [(0,514),(2,160),(3,20)]]
+private theorem FourOnePin17pass486 : chunk FourOnePin17.db FourOnePin17Pins 486 FourOnePin17t486 = true := by decide +kernel
+theorem FourOnePin17Prefix504 {rs : List (List Nat)} (h : AnchorSpec canon rs) (hs : ∀ p∈FourOnePin17Pins,chosen rs p) : Prefix (actual rs) FourOnePin17.db 504 :=
+  appendChunk h hs (FourOnePin17Prefix486 h hs) FourOnePin17pass486
+private def FourOnePin17t504 : Array Tag := #[.forbidden [(0,192),(2,14),(3,257)],.forbidden [(1,192),(2,14),(3,257)],.forbidden [(0,192),(2,257),(3,14)],.forbidden [(0,144),(1,516),(2,258)],.forbidden [(0,144),(1,516),(3,258)],.forbidden [(1,516),(2,144),(3,258)],.forbidden [(0,48),(1,516),(2,258)],.forbidden [(0,48),(1,516),(3,258)],.forbidden [(1,516),(2,48),(3,258)],.forbidden [(1,516),(2,258),(3,48)],.forbidden [(0,96),(1,516),(2,136)],.forbidden [(0,136),(1,516),(3,96)],.forbidden [(1,516),(2,136),(3,96)],.forbidden [(0,80),(1,136),(2,258)],.forbidden [(0,80),(1,258),(2,136)],.forbidden [(0,514),(1,144),(2,264)],.forbidden [(0,514),(1,144),(3,264)],.forbidden [(0,514),(1,264),(2,144)]]
+private theorem FourOnePin17pass504 : chunk FourOnePin17.db FourOnePin17Pins 504 FourOnePin17t504 = true := by decide +kernel
+theorem FourOnePin17Prefix522 {rs : List (List Nat)} (h : AnchorSpec canon rs) (hs : ∀ p∈FourOnePin17Pins,chosen rs p) : Prefix (actual rs) FourOnePin17.db 522 :=
+  appendChunk h hs (FourOnePin17Prefix504 h hs) FourOnePin17pass504
+private def FourOnePin17t522 : Array Tag := #[.forbidden [(0,514),(1,288),(2,132)],.forbidden [(0,514),(2,132),(3,288)],.forbidden [(0,514),(1,144),(2,288)],.forbidden [(0,514),(1,144),(3,288)],.forbidden [(0,514),(1,288),(2,144)],.forbidden [(0,514),(2,144),(3,288)],.forbidden [(0,514),(1,272),(2,132)],.forbidden [(0,514),(2,132),(3,272)],.forbidden [(0,514),(1,144),(3,320)],.forbidden [(0,514),(1,320),(2,144)],.forbidden [(0,514),(2,144),(3,320)],.forbidden [(0,48),(1,258),(3,640)],.forbidden [(0,48),(2,258),(3,640)],.forbidden [(1,48),(2,258),(3,640)],.forbidden [(1,258),(2,48),(3,640)],.forbidden [(0,96),(1,257),(3,640)],.forbidden [(0,96),(2,257),(3,640)],.forbidden [(0,257),(1,96),(3,640)]]
+private theorem FourOnePin17pass522 : chunk FourOnePin17.db FourOnePin17Pins 522 FourOnePin17t522 = true := by decide +kernel
+theorem FourOnePin17Prefix540 {rs : List (List Nat)} (h : AnchorSpec canon rs) (hs : ∀ p∈FourOnePin17Pins,chosen rs p) : Prefix (actual rs) FourOnePin17.db 540 :=
+  appendChunk h hs (FourOnePin17Prefix522 h hs) FourOnePin17pass522
+end ShanRankNineArithmetic.B51Geometry.FourSix.MaskClause.FourOne

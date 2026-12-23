@@ -1,0 +1,29 @@
+@bounded_error : ∀ {n k r : Nat},
+  r + 1 ≤ k →
+    2 ≤ r →
+      r ≤ n →
+        (∀ (a b : Nat), z k r a b → a * (r + 1) ≤ b * r) ∧
+          z k r (n - (r * f n k r + r * k * 2 ^ k)) n ∧
+            ∀ (a b : Nat), z k r a b → b * (r * f n k r) + a * n ≤ b * (n + r * B k k)
+@periodicity : ∀ {k r : Nat},
+  r + 1 ≤ k → 2 ≤ r → ∃ P D N, 0 < P ∧ 0 < D ∧ r ≤ N ∧ ∀ (n : Nat), N ≤ n → f (n + P) k r = f n k r + D
+@exact_slope : ∀ {k r P D N : Nat},
+  0 < k →
+    2 ≤ r →
+      r ≤ N →
+        0 < P →
+          (∀ (n : Nat), N ≤ n → f (n + P) k r = f n k r + D) →
+            r * D ≤ P ∧ ∀ (a b : Nat), z k r a b ↔ 0 < b ∧ a * P ≤ b * (P - r * D)
+@periodicity_with_slope : ∀ {k r : Nat},
+  r + 1 ≤ k →
+    2 ≤ r →
+      ∃ P D N,
+        0 < P ∧
+          0 < D ∧
+            r ≤ N ∧
+              (∀ (n : Nat), N ≤ n → f (n + P) k r = f n k r + D) ∧
+                r * D ≤ P ∧ ∀ (a b : Nat), z k r a b ↔ 0 < b ∧ a * P ≤ b * (P - r * D)
+'CaroYuster.bounded_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CaroYuster.periodicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CaroYuster.exact_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CaroYuster.periodicity_with_slope' depends on axioms: [propext, Classical.choice, Quot.sound]

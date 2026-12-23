@@ -1,0 +1,9 @@
+import RankNineLastTwoPhysicalRows
+import FinalActualR36
+import FinalDischargeVocabulary22
+namespace ShanRankNineArithmetic.AcceptanceAudit
+theorem coefficient_of_only_2437 : ProofLink.Await37 :=
+  ProofLink.leave37 coefficient_of_last_two_physical_rows ProofLink.actual36
+#print coefficient_of_only_2437
+#print axioms coefficient_of_only_2437
+end ShanRankNineArithmetic.AcceptanceAudit

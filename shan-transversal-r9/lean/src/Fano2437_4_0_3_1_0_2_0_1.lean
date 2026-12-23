@@ -1,0 +1,12 @@
+import ShanDenseFanoU3W7
+import ShanDenseFanoU3W9SnapshotSupport
+namespace ShanDenseSearch
+set_option maxHeartbeats 0
+set_option maxRecDepth 35000
+def w2437_state_4_0_3_1_0_2_0_1 : CutState := ⟨12,[6160,9217,8736,4609,2564,8464,2305,7,56,73,896,3200,12416,5376],[(false,[145]),(false,[161]),(false,[138,266,522,1034,2058,4106,8202]),(false,[530]),(false,[2082]),(false,[]),(false,[140,268,1036,4108,8204]),(false,[1044]),(false,[164,292]),(false,[196]),(false,[592,1104]),(false,[224,352,2144])],0,10⟩
+theorem w2437_empty_4_0_3_1_0_2_0_1 : frontier 4 4 w2437_state_4_0_3_1_0_2_0_1 = [] := by decide +kernel
+theorem w2437_closed_4_0_3_1_0_2_0_1 : cutEval 4 w2437_state_4_0_3_1_0_2_0_1 = false := by
+  rw [← frontier_correct 4 4,w2437_empty_4_0_3_1_0_2_0_1]
+  rfl
+#print axioms w2437_closed_4_0_3_1_0_2_0_1
+end ShanDenseSearch

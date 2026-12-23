@@ -1,0 +1,10 @@
+import FSparse10Table
+
+namespace ShanDenseSearch.Fano2425Compress.FSparse10
+set_option maxRecDepth 16000
+set_option maxHeartbeats 0
+open ShanDenseSearch.Fano13 ShanDenseSearch.Fano2424.DAG ShanDenseSearch.Fano2424.Fast
+def ds396_0 : Nat := 0x18c1018c0c15fb8119140d1a4091e4050781000000000000000000000000000021206001a018c08185f817fb417c9417c9017c8c16fc1100084c18c0418b00168dc168d818a641884d300018000a5418c0018bc418b8818b4000a5c3018bfc0038c1645c00304003001620c01d05b
+theorem s396_0 : ShanDenseSearch.Fano2424.Fast.batch 15 E m 25344 6 ds396_0 = true := by decide +kernel
+
+end ShanDenseSearch.Fano2425Compress.FSparse10

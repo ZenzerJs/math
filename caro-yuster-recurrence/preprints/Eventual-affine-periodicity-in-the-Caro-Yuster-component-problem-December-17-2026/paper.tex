@@ -1,0 +1,379 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=1in,vmargin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Eventual affine periodicity in the Caro--Yuster component problem},pdfauthor={}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Eventual affine periodicity in the Caro--Yuster component problem}
+\author{}
+\date{December 17, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a coloring of the edges of a complete \(r\)-uniform hypergraph,
+count the components containing an edge in each color.
+Let \(f(n,k,r)\) be the largest possible minimum of these counts over
+the \(k\) colors on \(n\) vertices. For every fixed \(r\ge2\) and
+\(k\ge r+1\), we prove an exact eventual recurrence
+\(f(n+P,k,r)=f(n,k,r)+D\) with positive integers \(P,D\).
+An extension of the coloring preserves distinct old components while
+adding new ones. We identify \(D/P\) with the slope in Caro and
+Yuster's conjecture and give a two-sided constant-error bound.
+A standalone Lean~4.37.0 proof accompanies the manuscript.
+\end{abstract}
+
+\section{Definitions and results}
+
+Write \(K_n^r\) for the hypergraph whose edges are the \(r\)-subsets of an
+\(n\)-element set. A coloring is a map from its edges to \([k]\); it need not
+use all colors. The support of color \(c\) is the set of vertices incident
+with a \(c\)-edge. Two vertices of that support lie in the same component
+if they can be joined by a chain of \(c\)-edges with consecutive edges
+intersecting. These components are disjoint and have at least \(r\)
+vertices each. An unused color has zero components and empty support.
+For \(\binom{n}{r}\ge k\), a coloring using all colors has at least
+one component in each color, whereas a coloring omitting a color has
+minimum zero. Thus the eventual extremum is unchanged if one insists
+that all \(k\) colors appear. The support parameter below allows at
+most \(k\) colors.
+Write \(f(n)=f(n,k,r)\) as above and let \(q(m)=q(m,k,r)\) be the
+\emph{minimum over colorings of the maximum support size over colors}.
+Both extrema are attained since there are finitely many colorings. Put
+\[
+ z=z_{k,r}=\inf_{m\ge r} q(m)/m,\qquad B(k,d)=\sum_{j=0}^{d}k^j,\qquad B=B(k,k).
+\]
+Caro and Yuster introduced this problem and conjectured the limiting
+slope \((1-z)/r\) \cite[Conjecture 1.4]{CaroYuster2004}.
+
+\begin{theorem}\label{thm:error}
+If \(r\ge2\), \(k\ge r+1\), and \(n\ge r\), then
+\[
+ \frac{1-z}{r}n-k2^k \ \le\ f(n)\ \le\ \frac{1-z}{r}n+B .
+\]
+Moreover, \(z\le r/(r+1)\).
+\end{theorem}
+
+\begin{theorem}\label{thm:period}
+For \(r\ge2\) and \(k\ge r+1\), there are integers \(P,D>0\) and \(N\ge r\)
+such that \(f(n+P)=f(n)+D\) for every \(n\ge N\).
+Furthermore \(rD\le P\) and \(z=(P-rD)/P\).
+\end{theorem}
+
+\paragraph{Context.}
+For three colors on graphs, Caro and Yuster proved
+\(f(n,3,2)=\lfloor n/6\rfloor+1\) for \(n\ge6\)
+\cite[Theorem~1.1]{CaroYuster2004}. This gives \(P=6\) and \(D=1\).
+Theorem~\ref{thm:period} establishes a recurrence for every admissible
+pair \((k,r)\). A bounded error in a linear estimate alone would
+allow the error to vary aperiodically.
+
+\section{Representatives and the upper bound}
+
+\begin{lemma}\label{lem:representatives}
+Let \(S(v)\) be a set of at most \(k\) labels for each \(v\) in a family
+\(V\). For any \(d\ge0\), there is a set \(A\subset V\) of at most
+\(B(k,d)\) elements with the following property: every set \(Y\) of at
+most \(d\) labels disjoint from some \(S(v)\) is disjoint from some \(S(a)\)
+with \(a\in A\).
+\end{lemma}
+
+\begin{proof}
+Use induction on \(d\). If \(V\) is empty take \(A=\varnothing\); if
+\(d=0\) and \(V\) is nonempty take one element. Otherwise choose \(v_0\in V\).
+For each \(x\in S(v_0)\), include the representatives at depth \(d-1\)
+for the subfamily of \(v\) with \(x\notin S(v)\). Together with \(v_0\)
+these number at most \(1+kB(k,d-1)=B(k,d)\). If \(Y\) meets \(S(v_0)\)
+in \(x\), a witness disjoint from \(Y\) belongs to the \(x\)-subfamily
+and witnesses the query \(Y\setminus\{x\}\) there. The representative
+for that query also avoids \(x\); if \(Y\) misses \(S(v_0)\), use \(v_0\).
+\end{proof}
+
+\begin{lemma}\label{lem:core}
+Suppose that every list of \(r\ge2\) elements of \(V\), allowing repetitions,
+has a common label. There is a set \(A\subset V\) of size at most \(B\)
+such that every such list has a common label in \(H=\bigcup_{a\in A}S(a)\).
+\end{lemma}
+
+\begin{proof}
+Choose the representatives for \(d=k\). Given a list \(v_1,\ldots,v_r\),
+let \(Y=H\cap\bigcap_{i=2}^r S(v_i)\). This has size at most \(k\).
+If \(S(v_1)\) misses \(Y\), there is some representative \(a\) whose
+labels also miss \(Y\). But \(a,v_2,\ldots,v_r\) share a label, which is
+in \(H\) since it belongs to \(S(a)\), a contradiction.
+\end{proof}
+
+For a coloring \(\chi\) on \(n\ge r\) vertices, label a vertex by all
+pairs \((c,C)\) for which \(C\) is its component in color \(c\).
+There is at most one such label per color. Every list of \(r\) vertices
+has a common label: extend its distinct vertices to an edge and take
+the component containing that edge. By Lemma~\ref{lem:core}, we may
+recolor each edge with the color of one of its common labels from \(H\).
+Fix an order of labels to break ties. Call the new coloring \(g\).
+Each \(g\)-edge of color \(c\) lies in a single old \(c\)-component
+meeting \(A\). We call such a \(g\) a \emph{proxy} for \(\chi\).
+
+Let \(\chi\) attain \(f(n)\). In each color, at most \(B\) old components
+meet \(A\), as these components are disjoint. The remaining components
+avoid the support of \(g\) in that color. Each has at least \(r\)
+vertices; writing \(s_c(g)\) for the support size gives
+\begin{equation}\label{eq:proxy}
+ r f(n)+s_c(g)\le n+rB\qquad(c\in[k]).
+\end{equation}
+Some \(s_c(g)\) is at least \(q(n)\ge zn\). Substitution proves the
+upper bound in Theorem~\ref{thm:error}.
+
+\section{The grid construction and the lower bound}
+
+The \emph{type} of a vertex is the set of colors whose supports
+contain it. For a list \(X\) of types, write \(a_c(X)\) for the
+number of entries omitting color \(c\).
+
+\begin{lemma}\label{lem:grid}
+Suppose \(X\) is a list of \(b\) types occurring in one coloring \(g\)
+of \(K_m^r\), where \(m\ge r\) and \(r\ge2\).
+If \(n\ge rkb\), there is a coloring on \(n\) vertices with at least
+\(k a_c(X)\) components in each color \(c\).
+\end{lemma}
+
+\begin{proof}
+For each list entry \(i\) choose a vertex of \(g\) of its type.
+Use \(b\) blocks of \(rk\) new vertices each, with vertices
+\((i,j,t)\), where \(j\in\mathbb Z/k\mathbb Z\) and \(0\le t<r\).
+Assign every vertex of block \(i\) the chosen vertex as its owner.
+Any extra vertices have arbitrary owners. Identify the colors with
+\(\mathbb Z/k\mathbb Z\). The \(j\)-line of color \(c\) in block \(i\) is
+\[
+ \{(i,j+c,0)\}\ \cup\ \{(i,j,t):1\le t<r\}.
+\]
+For fixed \(c\) the lines in a block are disjoint, since the layer
+\(t=0\) is a translate of the other layers. An edge is a line of at
+most one color: layer \(1\) determines \(i,j\) and layer \(0\) determines
+\(c\). Reserve all \(k\) lines of color \(c\) in a block whose type omits \(c\),
+and give those edges their reserved color. For every other edge,
+extend its set of owners to an \(r\)-edge of \(K_m^r\) and use that edge's
+\(g\)-color; choose the extension as a function of the set of owners.
+This is possible since there are at most \(r\) distinct owners and
+\(m\ge r\). A vertex on a reserved \(c\)-line cannot be on a
+nonreserved \(c\)-edge, as its owner lacks \(c\). Nor can it be on
+another reserved \(c\)-line. Each reserved line is therefore precisely
+one component. Their number in each color is \(k a_c(X)\).
+\end{proof}
+
+For any \(m\ge r\) take a coloring attaining \(q(m)\). If \(m_T\)
+vertices have type \(T\), use \(\lfloor n m_T/(mrk)\rfloor\) copies of
+that type in \(X\). The total length is at most \(n/(rk)\).
+There are at most \(2^k\) types, so for every \(c\),
+\[
+ a_c(X)\ \ge\ \frac{n}{mrk}\sum_{T\not\ni c}m_T-2^k
+ \ \ge\ \frac{n(m-q(m))}{mrk}-2^k .
+\]
+Lemma~\ref{lem:grid} gives \(f(n)\ge (1-q(m)/m)n/r-k2^k\).
+Taking the supremum of this bound over all \(m\ge r\) proves the lower
+bound. Finally, on \(r+1\) vertices give each edge a different color,
+indexed by its omitted vertex. Each used color has support size \(r\),
+and \(k\ge r+1\) makes this coloring possible. Thus
+\(z\le q(r+1)/(r+1)\le r/(r+1)\), completing Theorem~\ref{thm:error}.
+
+\section{Extension without merging}
+
+\begin{lemma}\label{lem:pump}
+Let \(\chi\) attain \(f(n)\) on \(n\ge r\) vertices, and let \(g\) be
+a proxy as constructed above. If \(X\) is a list of \(b\) types of \(g\)
+and \(d\le k a_c(X)\) for every color \(c\), then
+\[
+ f(n+rkb)\ \ge\ f(n)+d.
+\]
+\end{lemma}
+
+\begin{proof}
+Append the grid of Lemma~\ref{lem:grid}; give each old vertex itself
+as owner and each new vertex the representative of its block type.
+Keep all old edge colors. In the new grid reserve lines using the
+types in \(g\) and color them as before. For every other edge with at
+least one new vertex, choose an old edge containing all its owners
+and use the \emph{proxy} color of that old edge. The owners need not
+be distinct; their set extends to an old edge since \(n\ge r\).
+For fixed \(c\), the reserved lines are still isolated components:
+they are disjoint, and a mixed or all-new nonreserved \(c\)-edge
+cannot meet one, since every owner on that edge is active in \(g\)
+in color \(c\). Every new nonreserved \(c\)-edge has its owners in
+a single old \(c\)-component by the proxy property; this also holds
+for each old \(c\)-edge with its own vertices as owners. Two
+nonreserved \(c\)-edges sharing a vertex have the same old component,
+since they share that vertex's owner. Along a chain this component
+cannot change, so no old components merge. Each old component is
+contained in a unique enlarged component whose intersection with the
+old vertices is exactly that old component. The reserved lines give
+at least \(d\) further components in every color.
+\end{proof}
+
+\section{Integer plans and a common denominator}
+
+Represent a list of types by its multiplicity vector \(x\in
+\mathbb N^{2^k}\). Write \(|x|\) for the sum of its coordinates and
+\(a_c(x)=\sum_{T\not\ni c}x_T\). A plan is a pair \((x,t)\) with
+\(|x|>0\), \(t\in\mathbb N\), and \(a_c(x)\ge rt\) for every \(c\).
+Call it indecomposable if it is not a sum of two plans, with type
+multiplicities and increments added coordinatewise. Every plan
+decomposes into indecomposable plans by induction on \(|x|\):
+in any split both lengths are positive and strictly smaller.
+No new type occurs in a summand.
+
+\begin{lemma}\label{lem:atoms}
+There is a number \(L=L(k,r)\) bounding the lengths of all
+indecomposable plans.
+\end{lemma}
+
+\begin{proof}
+An infinite sequence in \(\mathbb N\) has an infinite nondecreasing
+subsequence: either some value occurs infinitely often, or the values
+in every tail are unbounded and one can repeatedly choose a larger
+value. Thinning successively in each of finitely many coordinates
+shows that any infinite sequence of nonnegative integer vectors of
+fixed dimension has an earlier vector at most a later vector
+coordinatewise (Dickson's lemma).
+
+Associate to \((x,t)\) the vector \((x,t,(a_c(x)-rt)_{c\in[k]})\).
+If lengths were unbounded, take indecomposable plans of strictly
+increasing lengths. Dickson's lemma gives two, \((x,t)\) and
+\((y,u)\), in that order, with comparable vectors. Then \(|y-x|>0\),
+\(u-t\ge0\), and \(a_c(y-x)-r(u-t)\ge0\) for every \(c\).
+Thus \((y-x,u-t)\) is a plan, contradicting indecomposability of
+\((y,u)\).
+\end{proof}
+
+Choose \(b=L!\) (increasing \(L\) to at least one if necessary) and
+set \(P=rkb\). For a nonempty set \(F\) of types, let \(d(F)\) be the
+largest integer \(d\) attainable by a list of length \(b\) in \(F\)
+with \(d\le k a_c(X)\) for every \(c\). It exists because \(0\)
+is feasible and \(d\le kb\). If an indecomposable plan \((x,t)\) is
+supported on \(F\), replicate each of its entries \(b/|x|\) times
+to obtain a feasible list with increment at least \(k(b/|x|)rt\).
+Therefore \(Pt\le d(F)|x|\). Summing over a decomposition proves the
+same inequality for every plan supported on \(F\).
+
+Let \(D\) be the maximum of \(d(F)\) over type sets \(F\) occurring as
+the full type set of some coloring of order at least \(r\).
+There is such a coloring, and \(D\) is attained since the possible
+values belong to \(\{0,\ldots,kb\}\). Repeating a length-\(b\) list
+witnessing \(D\) a total of \(\lfloor n/P\rfloor\) times
+in Lemma~\ref{lem:grid} gives
+\begin{equation}\label{eq:global}
+ \lfloor n/P\rfloor D\le f(n).
+\end{equation}
+
+For \(n\ge r\), choose an optimal coloring and construct its proxy
+\(g\). Its full type set \(F\) has \(d(F)\le D\).
+Let \(x\) record the types of the \(n\) vertices of \(g\).
+Equation~\eqref{eq:proxy} gives \(a_c(x)\ge r(f(n)-B)\), so that
+\((x,\max(0,f(n)-B))\) is a plan. The plan bound and
+Lemma~\ref{lem:pump}, applied to a length-\(b\) list attaining \(d(F)\),
+give
+\begin{equation}\label{eq:local}
+ P f(n)\le d(F)n+PB,\qquad f(n+P)\ge f(n)+d(F).
+\end{equation}
+These inequalities use one denominator for every proxy. They do not
+require that an arbitrary optimizer realizes a globally optimal
+type distribution.
+
+\section{Stabilization and identification of the slope}
+
+Equations~\eqref{eq:global} and \eqref{eq:local} imply
+\((D-d(F))n\le P(B+D)\). For \(n>P(B+D)\) with \(n\ge r\), integrality
+forces \(d(F)=D\). Hence \(f(n+P)\ge f(n)+D\) for all such \(n\).
+On each residue class modulo \(P\), the integer \(Pf(n)-Dn\)
+is now nondecreasing and bounded above by \(PB\).
+Such a sequence has only finitely many strict increases, so it is
+eventually constant. Taking the maximum of the stabilization
+thresholds over the finitely many residue classes gives \(N\ge r\)
+with \(f(n+P)=f(n)+D\) for every \(n\ge N\).
+Theorem~\ref{thm:error} gives \(f(n)\ge n/(r(r+1))-k2^k\),
+so \(f\) is unbounded. The upper bound in \eqref{eq:local} then
+implies \(D>0\).
+
+On the progression \(N+jP\), iteration gives \(f(N+jP)=f(N)+jD\).
+By Theorem~\ref{thm:error}, the difference between this expression and
+\((1-z)(N+jP)/r\) is bounded as \(j\) increases. The coefficient of \(j\)
+in that difference must vanish. Thus \(D/P=(1-z)/r\); since \(z\ge0\),
+\(rD\le P\). This proves Theorem~\ref{thm:period}. The argument gives
+an eventual period, without identifying the least such period.
+
+\clearpage
+\section{Formal verification}
+
+The standalone file \texttt{CaroYusterExact.lean} imports only
+\texttt{Std}. It represents edges by repetition-free lists and
+requires colorings to be invariant under reordering. Nonnegative
+rational lower cuts replace real infima: \(a/b\le z\) means \(b>0\)
+and \(am\le bq(m)\) for every \(m\ge r\). The upper bound is verified
+for all such lower cuts; the lower bound is verified by exhibiting
+a lower cut from the claimed inequality. The recurrence identifies
+the cut exactly by \(aP\le b(P-rD)\).
+
+The main declarations in the \texttt{CaroYuster} namespace are
+\begin{quote}
+\texttt{bounded\_error}, \texttt{periodicity}, \texttt{exact\_slope},\par
+\texttt{periodicity\_with\_slope}.
+\end{quote}
+From the \texttt{lean/} directory, with Lean 4.37.0 on the path, run
+\begin{verbatim}
+sha256sum -c SHA256SUMS
+sh replay.sh
+\end{verbatim}
+The script runs \texttt{lean --trust=0 -DwarningAsError=true}
+on the source. The file prints the axiom dependencies of the
+main theorems: \texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound}.
+
+\paragraph{Verification and scope.}
+The separate file \texttt{verification/Check.lean} checks the four
+declarations at explicit types. The last declaration supplies both
+the recurrence and the slope without assuming either. AI tools
+assisted in the research and preparation of this manuscript. No
+claim of historical priority is made.
+
+\section{Relation to prior work}
+
+The intersection-kernel theorem of Alon and F\"uredi
+\cite[Section~2]{AlonFuredi1987} gives another route to the upper
+slope. Apply it to the component labels in Section~2 and recolor each
+edge using a common label from the bounded kernel. Some color has
+support at least \(zn\). Only boundedly many original components of
+that color meet this support, since each such component has a label
+in the kernel. Every other component uses at least \(r\) vertices
+outside the support. This yields \(f(n)\le (1-z)n/r+O_{k,r}(1)\).
+Together with the lower bound of Caro and Yuster
+\cite[Lemma~3.2]{CaroYuster2004}, this gives the limiting slope.
+
+Caro and Yuster's construction already uses a blow-up with reserved
+matchings. Lichev and Luo \cite[Lemma~3.5]{LichevLuo} also track
+components through a blow-up to bound the size of a component's
+shadow. For the recurrence here, the extension in Section~4 keeps
+the old components distinct and guarantees at least a common
+increment in every color.
+
+\begin{thebibliography}{9}
+\bibitem{AlonFuredi1987}
+N.~Alon and Z.~F\"uredi, \emph{On the kernel of intersecting families},
+Graphs Combin. \textbf{3} (1987), 91--94.
+\href{https://doi.org/10.1007/BF01788533}{doi:\,10.1007/BF01788533}.
+\bibitem{CaroYuster2004}
+Y.~Caro and R.~Yuster,
+\emph{Edge coloring complete uniform hypergraphs with many components},
+J.~Combin. Theory Ser.~B \textbf{91} (2004), 215--227.
+\href{https://doi.org/10.1016/j.jctb.2004.01.002}{doi:\,10.1016/j.jctb.2004.01.002}.
+\bibitem{LichevLuo}
+L.~Lichev and S.~Luo, \emph{Large monochromatic components in colorings of complete hypergraphs},
+\href{https://arxiv.org/abs/2302.04487}{arXiv:2302.04487}.
+\end{thebibliography}
+\bigskip
+\noindent\small
+This manuscript is licensed under the
+\href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons
+Attribution 4.0 International License (CC BY 4.0)}.
+The accompanying Lean code and verification scripts are licensed
+under the MIT License.
+\end{document}

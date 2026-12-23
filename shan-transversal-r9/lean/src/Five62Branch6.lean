@@ -1,0 +1,8 @@
+import Five62Base6
+namespace ShanDenseSemantics.FanoMinus.Five62
+open ShanDenseSearch
+theorem branch6 : turboEval 5 s6 = false := by
+  rw [← turboFrontier_correct 5 1,pin6]
+  rfl
+#print axioms branch6
+end ShanDenseSemantics.FanoMinus.Five62

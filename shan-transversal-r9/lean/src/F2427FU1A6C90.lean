@@ -1,0 +1,11 @@
+import F2427FU1A6T
+
+namespace ShanDenseSearch.Fano2427FU1.A6
+open ShanDenseSemantics Fano13 Fano12
+open Fano2424.DAG Fano2424.Fast
+set_option maxRecDepth 16000
+set_option maxHeartbeats 0
+private def dat270 : Nat := 0x94940949007bb805fc804cc8036f001efc1000000000000000000000000000021206001a001ef80948c089ec089e8089e4085d80818430094880921c019f407ec807ec4019f008e917009484093a007e78016f4016f007c78092b5f000d50006d00948000d4809448093f80037c90067440050800670010740947c0945c004fcb
+theorem pass270 : Fano2424.Fast.batch 16 E m 9504 7 dat270 = true := by decide +kernel
+
+end ShanDenseSearch.Fano2427FU1.A6

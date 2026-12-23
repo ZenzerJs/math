@@ -1,0 +1,9 @@
+import F2426Q23T
+namespace ShanDenseSearch.Fano2426Numeric.Q23
+open ShanDenseSemantics Fano13 Fano12
+open Fano2424.DAG Fano2424.Fast
+set_option maxRecDepth 16000
+set_option maxHeartbeats 0
+private def dat180 : Nat := 0xb4180b41409f0007e3005bf804148024bc1000000000000000000000000000021206001a0024b80b4100af600af5c0af580a9f80a498300b40c0b1dc09f6801e0c01e0809f5c0afa5d0006080b40809f1401e4401e4009f080b1fdf000a6c00de801d8c0a0fc0a0f801d800b40610007d40a494007d00b4000b2c00b2840b2405000d2001da800af0000580b3fc0b38c0b3187
+theorem pass180 : Fano2424.Fast.batch 17 E m 11520 8 dat180 = true := by decide +kernel
+end ShanDenseSearch.Fano2426Numeric.Q23

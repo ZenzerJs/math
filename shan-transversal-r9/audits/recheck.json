@@ -1,0 +1,20 @@
+{
+  "state": "PASS",
+  "scope": "Only the 17 corrected memory budgets. No full closure or endpoint replay.",
+  "release_commit": "0ed0abb92535e1a96e128506fe8098ae61976c4f",
+  "lean_tree": "8736e38ca172a593ba94b55ffdee2cb9c5c4efeb",
+  "compiler": "Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)",
+  "graph": "5d8e13d2900d0605b6775aa1d50a4f77e275ccc31aaea93252bd950887d5df73",
+  "prior_ledger": "a14d85d4e42f247073f92396657335b86678c96c59ea0113f35b5c41581ea205",
+  "ledger": "b03f0bb62c4ee60687bd4fa1031c7431f2e5fd0c67f89d0fc52cac1b1190ed58",
+  "dependency_count": 471,
+  "recompiled": 17,
+  "identical_objects": 17,
+  "identical_logs": 17,
+  "peak_sample_mib": 2033,
+  "minimum_available_mib": 13460,
+  "started": "2026-12-23T00:30:40.059580+00:00",
+  "finished": "2026-12-23T00:32:36.357977+00:00",
+  "compile_seconds": 99.55,
+  "elapsed_seconds": 119.46
+}

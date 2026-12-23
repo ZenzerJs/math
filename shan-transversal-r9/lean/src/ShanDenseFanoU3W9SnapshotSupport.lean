@@ -1,0 +1,4 @@
+import ShanDenseFanoU3W9Coverage
+namespace ShanDenseSearch
+deriving instance DecidableEq for CutState
+end ShanDenseSearch
