@@ -2,6 +2,12 @@
 
 [All results](README.md) · [Caro–Yuster history](caro-yuster-recurrence/history.md) · [Rank-nine history](shan-transversal-r9/history.md)
 
+## December 24, 2026
+
+**Thirteen-color spanning-tree optimum**
+
+The [exact all-order theorem](thirteen-color-spanning-trees/) is added with the readable proof, 62 Lean modules, independent cold replay and historical context. The finite clique-cover comparison uses the published covering theorem. No historical-priority claim is made.
+
 ## December 23, 2026
 
 **Caro–Yuster recurrence · [v1.0.0](https://github.com/ZenzerJs/math/releases/tag/caro-yuster-v1.0.0)**
