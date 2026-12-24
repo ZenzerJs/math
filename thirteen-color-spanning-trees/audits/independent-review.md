@@ -1,0 +1,17 @@
+# Verification and historical scope
+
+## Independent replay
+
+On December 24, 2026, a separate AI reviewer restored the original source-only package, checked all 72 original manifest records and replayed all 62 Lean modules in a fresh directory with the pinned Lean 4.37.0 compiler. The successful run took **3 minutes 15.043 seconds** and exited zero. The exact literal theorem and the other three endpoints list only the standard Lean axioms `propext`, `Classical.choice` and `Quot.sound`.
+
+The [compiler output](independent-cold-replay.txt) is retained verbatim. The original source archive had SHA-256 `60b442242ececbaff766c21bc1b155c22af3e0d1d1d7fdb56d806b5c8f4963e0` (146,195 bytes); the public Lean files were copied without modification from that archive. [The source manifest](../lean/SHA256SUMS) verifies the actual public files. A separately written [constructive stress test](stress-upper.py) checks all orders 2 through 260 with union-find; [its receipt](stress-upper-receipt.txt) confirms that every constructed coloring's maximal layer rank matches the formula. This finite check is supplementary, not a proof of the general lower bound.
+
+## Historical context
+
+- Gishboliner, Krivelevich and Michaeli, *Discrepancies of spanning trees and Hamilton cycles*, Journal of Combinatorial Theory, Series B 154 (2022), 262–291, [DOI](https://doi.org/10.1016/j.jctb.2022.01.003). The finite clique-cover tightness question appears in the [first preprint, p. 6](https://arxiv.org/pdf/2012.05155v1#page=6) and in the published paper, p. 269. Their leading coefficient $4/13$ is already established.
+- Greig, Li and van Rees, *Covering Designs on 13 Blocks Revisited*, Utilitas Mathematica 70 (2006), 221–261. [Volume index](https://combinatorialpress.com/um/vol70/); [author manuscript](https://citeseerx.ist.psu.edu/document?doi=539c8208e8dd780a564e2d51f800037bbce9bbbe&repid=rep1&type=pdf#page=45). Theorems 4.11 (credited to Todorov, $h\ge3$), 6.3 ($h=2$) and 8.1 establish the ordinary covering obstruction at $13h+2$; the upper construction follows by restriction. Some typographical slips in the manuscript's proof of Theorem 7.5 warrant relying on these explicit theorem statements. The exact graph result does not depend on this covering result as an external premise; the comparison to the GKM upper bound does.
+- Füredi, *Covering Pairs by $q^2+q+1$ Sets*, JCTA 54 (1990), 248–271, [DOI](https://doi.org/10.1016/0097-3165(90)90034-T); Horák and Sauer, *Covering Complete Graphs by Cliques*, Ars Combinatoria 33 (1992), [publisher](https://combinatorialpress.com/ars-articles/volume-033-ars-articles/covering-complete-graphs-by-cliques/); and Hall, Horsley and Stinson (2024), [DOI](https://doi.org/10.1007/s10623-024-01418-6), are important ordinary-cover precursors. Their objectives do not identify the exact sum-of-component-ranks graph parameter.
+
+A bounded literature audit, including the original GKM and GLR source statements, related papers, forward citations and publicly indexed repositories, identified no prior exact all-order 13-color graph formula or the same infinite fixed-13 separation. This is evidence, not a guarantee of historical priority. Unpublished and unindexed work may exist. The public record does not assert a first-ever solution.
+
+No journal/referee acceptance is claimed. This is a research result accompanied by a complete machine-checked proof and verification records.

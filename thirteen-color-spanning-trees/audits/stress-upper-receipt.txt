@@ -1,0 +1,1 @@
+PASS: explicit symmetric simple graph colorings n=2..260 have exact claimed maximum of colour-layer forest ranks
