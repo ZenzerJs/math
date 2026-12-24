@@ -1,0 +1,331 @@
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+BUILD GeneralForest
+'GeneralForest.monochromatic_tree_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralForest.monochromatic_tree_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD SunflowerReplacement
+'SunflowerReplacement.replacement_subset' does not depend on any axioms
+'SunflowerReplacement.replacement_all_intersections' depends on axioms: [propext, Quot.sound]
+'SunflowerReplacement.replacement_incidence_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunflowerReplacement.replacement_rank_nonincrease' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD GraphSignature
+'GraphSignature.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphSignature.forward_incidence' depends on axioms: [propext, Quot.sound]
+'GraphSignature.symColour_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphSignature.reverse_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphSignature.reverse_rank_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphSignature.connected_respects' does not depend on any axioms
+'GraphSignature.distinctCount_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphSignature.componentRank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphSignature.layer_rank_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphSignature.actualComponent_exact' depends on axioms: [propext, Quot.sound]
+'GraphSignature.actualComponent_covers' depends on axioms: [propext, Quot.sound]
+'GraphSignature.reverse_actual_rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphSignature.componentNat_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphSignature.forward_actual_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GraphSignature.reverse_numeric_rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD GeneralForestSignatureBridge
+'GeneralForest.SignatureBridge.componentCount_eq_signature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralForest.SignatureBridge.monochromatic_tree_exact_signature' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+BUILD GeneralConventionalTree
+'GeneralForest.Tree.graph_tree_iff_rooted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralForest.Tree.monochromatic_tree_exact_conventional' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD SmallLower
+'SmallLower.colour_complete_edges_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallLower.actual_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem SmallLower.small_2 : ∀ (colour : Colouring 2 13),
+  SymmetricColouring colour → ∃ c R, GraphTree R ∧ 1 ≤ graphColourEdges colour c R :=
+fun colour hs => actual_lower colour hs 0 (of_decide_eq_true (id (Eq.refl true)))
+theorem SmallLower.small_6 : ∀ (colour : Colouring 6 13),
+  SymmetricColouring colour → ∃ c R, GraphTree R ∧ 2 ≤ graphColourEdges colour c R :=
+fun colour hs => actual_lower colour hs 1 (of_decide_eq_true (id (Eq.refl true)))
+theorem SmallLower.small_10 : ∀ (colour : Colouring 10 13),
+  SymmetricColouring colour → ∃ c R, GraphTree R ∧ 3 ≤ graphColourEdges colour c R :=
+fun colour hs => actual_lower colour hs 2 (of_decide_eq_true (id (Eq.refl true)))
+theorem SmallLower.small_14 : ∀ (colour : Colouring 14 13),
+  SymmetricColouring colour → ∃ c R, GraphTree R ∧ 4 ≤ graphColourEdges colour c R :=
+fun colour hs => actual_lower colour hs 3 (of_decide_eq_true (id (Eq.refl true)))
+'SmallLower.small_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallLower.small_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallLower.small_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallLower.small_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD ReciprocalTransport
+'ReciprocalTransport.inv_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReciprocalTransport.interior_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReciprocalTransport.deleteTwo_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD ListNormalize
+'ListNormalize.square_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListNormalize.reciprocal_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ListNormalize.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD ExtremeTuple
+'ExtremeTuple.extremeFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExtremeTuple.extremeFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExtremeTuple.extremeHighHasTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExtremeTuple.roomAfterDelete' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD ExtremeList
+'ExtremeList.localFourExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExtremeList.localFiveExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExtremeList.extractResidual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExtremeList.endpointCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD LowerSum
+'LowerSum.lowerSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD LocalEnvelope
+'LocalEnvelope.normalizedHasTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalEnvelope.localHighExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalEnvelope.localFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalEnvelope.localHigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD RankDeficit
+'RankDeficit.denominator_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankDeficit.numeratorQ_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankDeficit.weighted_deficit_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RankDeficit.incompatible_scaled_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD AggregateEnvelope
+'AggregateEnvelope.clearDenom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AggregateEnvelope.weightedRatStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AggregateEnvelope.sumEnvelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AggregateEnvelope.listContradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD ComponentEnvelope
+'ComponentEnvelope.totalDeficiency_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentEnvelope.totalDeficiency_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentEnvelope.component_rank_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentEnvelope.actual_rank_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentEnvelope.bucket_reciprocal_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentEnvelope.filtered_deficiency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentEnvelope.rankIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentEnvelope.size_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentEnvelope.sumSizes_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentEnvelope.vertex_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD ActiveSignature
+'ActiveSignature.sig_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveSignature.sig_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveSignature.pair_sig' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveSignature.low_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveSignature.support_weight_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveSignature.support_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD Order16FourList
+'Order16FourList.bucket_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order16FourList.layer_cost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order16FourList.four_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order16FourList.actual_colouring_four_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD CrossCounts
+'CrossCounts.actual_assignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossCounts.ordered_eq_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossCounts.demand_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossCounts.demand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossCounts.bucket_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossCounts.through_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD CrossSupply
+'CrossSupply.forced_full_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossSupply.general_layer_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossSupply.through_layer_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD Tree13InfiniteWitness
+'Tree13.Infinite.pair_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree13.Infinite.rank_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree13.Infinite.layer_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree13.Infinite.allVertices_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD PencilUpper
+'PencilUpper.seed_load' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PencilUpper.conventional_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD FamilyTreeUpper
+'FamilyTreeUpper.decode_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FamilyTreeUpper.decode_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FamilyTreeUpper.layer_rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FamilyTreeUpper.conventional_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD TreeUpperRestriction
+'TreeUpperRestriction.upper_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeUpperRestriction.upper_all_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeUpperRestriction.upper5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeUpperRestriction.upper9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeUpperRestriction.upper_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeUpperRestriction.upper_all (n : Nat) (hn : 3 ≤ n) : Upper n (F n)
+BUILD SmallExact
+'SmallExact.exact_test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallExact.exact_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallExact.exact2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmallExact.exact_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD FullBlocks
+theorem FullBlocks.exact16 : SmallExact.Exact 16 5 :=
+⟨actual_order16_lower, TreeUpperRestriction.upper_all 16 (of_decide_eq_true (id (Eq.refl true)))⟩
+'FullBlocks.exact16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullBlocks.actual_order16_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullBlocks.full_blocks_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullBlocks.sq_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullBlocks.degree_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FullBlocks.degree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD Order19
+'Order19.actual_assignment19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order19.four_list19' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD Capacity19
+'Capacity19.cross_within' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity19.through_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity19.general_cap19' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD Layers19
+'Layers19.many_two_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Layers19.many_three_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Layers19.through19' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD Reduction19
+'Reduction19.pad_block19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reduction19.conditional_exact19_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reduction19.actual_reduction19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reduction19.conditional_exact19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reduction19.four_list_clique_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD Order29
+'Order29.actual_assignment29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order29.four_list29' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD Capacity29
+'Capacity29.general_cap29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity29.unfull_cap29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity29.through29' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD Reduction29
+'Reduction29.actual_reduction29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reduction29.conditional_exact29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Reduction29.forced_full29' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD Order32
+'Order32.actual_assignment32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Order32.four_list32' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD Capacity32
+'Capacity32.general_cap32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity32.unfull_cap32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Capacity32.through32' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD UniversalCap
+'UniversalCap.universal_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalCap.cap_superadd_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalCap.cap_sum_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD UniversalFourList
+'UniversalFourList.actual_assignmentK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalFourList.costK_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalFourList.four_list_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD UniversalCross
+'UniversalCross.through_uniform_phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalCross.general_capK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalCross.throughK' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD UniversalExact
+'UniversalExact.finite_cross_scan' depends on axioms: [propext]
+'UniversalExact.exact3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalExact.exact6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalExact.exact10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalExact.exact14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalExact.exact23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalExact.exact27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalExact.exact36' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalExact.exact40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalExact.exact49' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalExact.exact53' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalExact.exact62' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalExact.exact66' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalExact.exact79' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalExact.exact92' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalExact.exact105' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalExact.exact118' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalExact.exact131' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalExact.exact144' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalExact.universal_component_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalExact.universal_actual_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UniversalExact.universal_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD SecondJump
+'SecondJump.scalar_h' does not depend on any axioms
+'SecondJump.scalar_through' does not depend on any axioms
+'SecondJump.scalar_small_q' does not depend on any axioms
+'SecondJump.scalar_large_q' does not depend on any axioms
+'SecondJump.outside_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD SecondJumpBudget
+'SecondJump.main_deficit_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD SecondJumpActual
+'SecondJump.main_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondJump.deleted_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondJump.actual_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondJump.conditional_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD GeneralJumpScalar
+'GeneralJumpScalar.outside_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralJumpScalar.through_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD GeneralJumpBudget
+'GeneralJumpScalar.outside_charge_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralJumpScalar.main_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralJumpScalar.all_main_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD GeneralJumpActual
+'GeneralJumpScalar.first_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralJumpScalar.fourth_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralJumpScalar.first_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralJumpScalar.fourth_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD SecondJumpGeneral
+'GeneralJumpScalar.second_reduction_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralJumpScalar.second_exact_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD AllOrderAssembly
+'AllOrderAssembly.lift_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllOrderAssembly.preceding_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllOrderAssembly.exact_from_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD ThirdJumpScalar
+'ThirdJumpScalar.ratio_cap' does not depend on any axioms
+'ThirdJumpScalar.low_exists_test' does not depend on any axioms
+'ThirdJumpScalar.slack_valid' does not depend on any axioms
+'ThirdJumpScalar.outside_test' does not depend on any axioms
+'ThirdJumpScalar.through_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThirdJumpScalar.collision_test' depends on axioms: [propext]
+BUILD ThirdJumpBudget
+'ThirdJump.scalar_h' does not depend on any axioms
+'ThirdJump.scalar_through' does not depend on any axioms
+'ThirdJump.scalar_outside' does not depend on any axioms
+'ThirdJump.outside_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThirdJump.main_deficit_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThirdJump.main_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD ThirdCollisionBase
+'ThirdCollisionBase.collision_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThirdCollisionBase.scalar_collision_gap' does not depend on any axioms
+'ThirdCollisionBase.collision_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD ThirdJumpActual
+'ThirdJump.main_cover_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThirdJump.eps_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThirdJump.main_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThirdJump.actual_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThirdJump.conditional_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD ThirdJumpGeneralScalar
+'ThirdJumpGeneral.scalar_h' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThirdJumpGeneral.scalar_through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThirdJumpGeneral.scalar_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD ThirdJumpGeneralBudget
+'ThirdJumpGeneral.scalar_h' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThirdJumpGeneral.scalar_through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThirdJumpGeneral.scalar_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThirdJumpGeneral.outside_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThirdJumpGeneral.main_deficit_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThirdJumpGeneral.main_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD ThirdCollisionGeneral
+'ThirdCollisionBase.lower_scalar_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThirdCollisionBase.scalar_collision_gap_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThirdCollisionBase.collision_obstruction_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD ThirdJumpGeneralActual
+'ThirdJumpGeneral.actual_reduction_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThirdJumpGeneral.third_exact_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD ThirdZeroIncidence
+'ThirdJump.zero_deficit_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD ThirdD0Moments
+'ThirdD0Moments.cauchy_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThirdD0Moments.scalar_gap_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD ThirdD0Final
+'ThirdD0Final.final_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD ThirdD0Pair
+'ThirdD0Pair.lambda2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThirdD0Pair.lambda3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThirdD0Pair.pair_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThirdD0Pair.lambda2_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThirdD0Pair.pair_rigid_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD ThirdJumpUnconditional
+'ThirdJumpGeneral.actual_contra_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThirdJumpGeneral.third_exact_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD MainWeighted
+'MainWeighted.weighted_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD SecondJumpUnconditional
+'SecondJumpUnconditional.main_Q_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondJumpUnconditional.no_cap_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondJumpUnconditional.second_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+BUILD AllOrderUnconditional
+'AllOrderUnconditional.exact_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllOrderUnconditional.exact_thirteen_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllOrderUnconditional.exact_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllOrderUnconditional.literal_exact_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+SOURCE-ONLY REPLAY PASS
+
+real	3m15.043s
+user	2m55.341s
+sys	0m16.678s
