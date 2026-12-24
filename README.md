@@ -38,9 +38,9 @@ A single edge on nine vertices gives equality.
 
 Color the edges of $K_n$ with thirteen available colors. Let $T_{13}(n)$ be the minimum, over colorings, of the maximum number of edges of one color in a spanning tree. For $n=13h+s\ge3$, $0\le s<13$,
 
-$
+$$
 T_{13}(n)=4h-1+\mathbf{1}_{s\ge1}+\mathbf{1}_{s\ge3}+\mathbf{1}_{s\ge6}+\mathbf{1}_{s\ge10}.
-$
+$$
 
 The two-vertex value is 1. This exact all-order formula yields a strict gap to the finite clique-cover upper bound at $n=13h+2$ for $h\ge2$, using the published ordinary covering result of Greig, Li and van Rees.
 
